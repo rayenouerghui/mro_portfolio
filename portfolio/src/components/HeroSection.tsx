@@ -9,10 +9,10 @@ const PHOTO_URL = "https://c.animaapp.com/mn4m7hcrbcqcdh/img/uploaded-asset-1774
 
 const ROLES = [
   "DevOps Engineer",
-  "Cloud Engineer",
-  "Infrastructure Builder",
   "Automation Engineer",
-  "CI/CD Specialist",
+  "Systems Programmer",
+  "Infrastructure Builder",
+  "Embedded Developer",
 ];
 
 const TECH_CHIPS = [
@@ -27,8 +27,8 @@ const TECH_CHIPS = [
 ];
 
 const STATS = [
-  { value: "1+",  label: "Years Exp",  accent: "hsl(182,66%,54%)" },
-  { value: "5+", label: "Projects",   accent: "hsl(216,97%,60%)" },
+  { value: "3+",  label: "Years Exp",  accent: "hsl(182,66%,54%)" },
+  { value: "4",   label: "Projects",   accent: "hsl(216,97%,60%)" },
   { value: "3+",  label: "Certs",      accent: "hsl(270,60%,70%)" },
   { value: "∞",   label: "Coffee ☕",  accent: "hsl(36,100%,52%)" },
 ];

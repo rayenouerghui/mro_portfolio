@@ -110,25 +110,38 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col gap-3 p-5 flex-1">
         <h3 className="font-serif font-semibold text-foreground leading-snug">{project.title}</h3>
         <p className="font-sans text-gray-400 text-sm leading-relaxed line-clamp-3 flex-1">{project.description}</p>
-        <div className="flex flex-wrap gap-1.5">
-          {visibleTechs.map((t) => (
-            <span
-              key={t}
-              className="px-2 py-0.5 rounded border font-mono text-xs"
-              style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,15%)", color: accent }}
-            >
-              {t}
-            </span>
-          ))}
-          {extraCount > 0 && (
-            <span
-              className="px-2 py-0.5 rounded border font-mono text-xs text-gray-500"
-              style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,15%)" }}
-            >
-              +{extraCount} more
-            </span>
-          )}
-        </div>
+        {project.languages && project.languages.length > 0 ? (
+          <div className="flex flex-wrap gap-2">
+            {project.languages.map((lang) => (
+              <div
+                key={lang.name}
+                className="flex items-center gap-1.5 px-2 py-1 rounded-lg border"
+                title={`${lang.name}: ${lang.percentage}%`}
+                style={{ borderColor: `${lang.color}35`, background: `${lang.color}10` }}
+              >
+                <i className={`devicon-${lang.icon}-plain colored`} style={{ fontSize: 16 }} />
+                <span className="font-mono text-[10px]" style={{ color: lang.color }}>{lang.percentage}%</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {visibleTechs.map((t) => (
+              <span
+                key={t}
+                className="px-2 py-0.5 rounded border font-mono text-xs"
+                style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,15%)", color: accent }}
+              >
+                {t}
+              </span>
+            ))}
+            {extraCount > 0 && (
+              <span className="px-2 py-0.5 rounded border font-mono text-xs text-gray-500" style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,15%)" }}>
+                +{extraCount} more
+              </span>
+            )}
+          </div>
+        )}
         <div className="h-px" style={{ background: "hsl(210,12%,20%)" }} />
         <button
           onClick={() => navigate(`/projects/${project.id}`)}

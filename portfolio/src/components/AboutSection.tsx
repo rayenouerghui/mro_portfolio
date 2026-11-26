@@ -19,16 +19,16 @@ const INFO_PILLS = [
 ];
 
 const HIGHLIGHT_CARDS = [
-  { icon: Cloud,    title: "Cloud Architecture",  desc: "Designing resilient multi-cloud systems on AWS, GCP & Azure",          accent: "hsl(216,97%,60%)" },
-  { icon: Cube,     title: "Containers & K8s",    desc: "Production-grade orchestration with Kubernetes, Helm & service meshes", accent: "hsl(182,66%,54%)" },
-  { icon: Terminal, title: "CI/CD & GitOps",      desc: "Automated delivery pipelines with GitHub Actions, ArgoCD & Jenkins",   accent: "hsl(270,60%,70%)" },
-  { icon: Robot,    title: "AI Infrastructure",   desc: "Scalable GPU clusters and MLOps pipelines for AI workloads",           accent: "hsl(36,100%,52%)" },
+  { icon: Cloud,    title: "Cloud Architecture",  desc: "Reliable infrastructure across AWS and Oracle Cloud",          accent: "hsl(216,97%,60%)" },
+  { icon: Cube,     title: "Containers & K8s",    desc: "Reproducible deployments with Docker and Kubernetes", accent: "hsl(182,66%,54%)" },
+  { icon: Terminal, title: "CI/CD & Automation",   desc: "Delivery pipelines and infrastructure built as code",   accent: "hsl(270,60%,70%)" },
+  { icon: Robot,    title: "Systems Engineering",  desc: "Operating systems, embedded firmware, and low-level C", accent: "hsl(36,100%,52%)" },
 ];
 
 const STAT_CARDS = [
   { value: "3+",  label: "Years Exp",       accent: "hsl(182,66%,54%)", icon: Rocket },
-  { value: "15+", label: "Projects",        accent: "hsl(216,97%,60%)", icon: Code },
-  { value: "5+",  label: "Certs",           accent: "hsl(270,60%,70%)", icon: GraduationCap },
+  { value: "4",   label: "Projects",        accent: "hsl(216,97%,60%)", icon: Code },
+  { value: "3+",  label: "Certs",          accent: "hsl(270,60%,70%)", icon: GraduationCap },
   { value: "3",   label: "Cloud Platforms", accent: "hsl(36,100%,52%)", icon: Cloud },
 ];
 
@@ -149,15 +149,13 @@ export default function AboutSection() {
               <span className="gradient-text">That Scales</span>
             </h2>
             <p className="font-sans text-gray-400 leading-relaxed">
-              I'm a DevOps Engineer focused on building reliable, automated, and scalable systems.
-              I enjoy improving developer experience through CI/CD, infrastructure automation,
-              and clear operational processes.
+              I'm an IT engineering student and builder focused on reliable systems, automation,
+              and low-level software.
             </p>
             <p className="font-sans text-gray-400 leading-relaxed">
-              I have hands-on experience with cloud platforms including AWS and Oracle Cloud
-              Infrastructure, container orchestration with Kubernetes and Docker, and building
-              end-to-end automation pipelines. I'm passionate about bridging the gap between
-              development and operations.
+              My work spans cloud platforms, containers, CI/CD, embedded firmware, and bare-metal
+              operating system development. I enjoy understanding systems end to end—from hardware
+              interactions and memory management to deployment and operations.
             </p>
 
             {/* Info pills */}

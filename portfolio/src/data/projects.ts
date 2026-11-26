@@ -111,4 +111,54 @@ An embedded security system for electric scooters using a PIC microcontroller, w
     ],
     createdAt: "2024-02-01",
   },
+  {
+    id: "4",
+    title: "WatchOS — Bare-Metal Operating System",
+    description:
+      "An independent 64-bit x86 operating system written from scratch. It includes GRUB boot support, interrupt handling, memory management, scheduling, a VGA interface, drivers, and an interactive Snake demo.",
+    category: "Open Source",
+    thumbnailUrl: "/watchos-preview.png",
+    liveDemoUrl: "https://github.com/rayenouerghui/WatchOS-Bare-Metal",
+    repoUrl: "https://github.com/rayenouerghui/WatchOS-Bare-Metal.git",
+    detailedContent: `## Overview
+
+WatchOS is a custom bare-metal operating system for the x86_64 architecture. It boots through GRUB in 64-bit mode and does not rely on an existing operating system or standard C library.
+
+## Key Features
+
+- Multiboot2-compatible 64-bit kernel
+- VGA text-mode interface with custom menu and ASCII logo
+- PIT timer, keyboard IRQ, PIC, and CPU exception handling
+- Physical memory manager, 4-level paging, and dynamic heap allocator
+- Process control blocks and round-robin task scheduling
+- Assembly context switching and hardware interrupt routing
+- System uptime, memory statistics, and interactive Snake demo
+
+## Technology
+
+- C (85%) — Kernel subsystems, drivers, memory management, UI
+- Assembly (12%) — Boot entry, interrupts, context switching
+- Make (3%) — Build automation and linker workflow
+
+## Core Components
+
+- boot/grub.cfg — GRUB and Multiboot2 configuration
+- kernel/entry.S — Kernel entry point and stack setup
+- kernel/pmm.c & paging.c — Physical memory and virtual address management
+- kernel/heap.c — Dynamic kernel memory allocation
+- kernel/process.c & scheduler.c — Process lifecycle and scheduling
+- kernel/context_switch.S — CPU register save and restore
+- ui.c & vga.c — Menu rendering and direct VGA memory access
+
+## Build & Run
+
+Built with GCC, GNU assembler, LD, Make, GRUB, and QEMU. The ISO can be generated with make all and launched with make run-gui.`,
+    technologies: "C,x86_64 Assembly,GRUB,QEMU,GCC,Make",
+    languages: [
+      { name: "C", percentage: 85, color: "#A8B9CC", icon: "c" },
+      { name: "Assembly", percentage: 12, color: "#6E4C13", icon: "embeddedc" },
+      { name: "Make", percentage: 3, color: "#427819", icon: "linux" },
+    ],
+    createdAt: "2025-10-01",
+  },
 ];
