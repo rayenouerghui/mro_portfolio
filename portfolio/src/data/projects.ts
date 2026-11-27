@@ -113,6 +113,47 @@ An embedded security system for electric scooters using a PIC microcontroller, w
   },
   {
     id: "4",
+    title: "AIESEC Marketing Dashboard",
+    description:
+      "A custom-built AIESEC dashboard application with Admin and Member dashboards for managing leads, opportunities, attractions, and analytics. Features real-time Google Sheets integration, university-specific rankings, attraction management, and member performance tracking.",
+    category: "Cloud",
+    thumbnailUrl: "/dashboard-marketing-preview.png",
+    liveDemoUrl: "https://dashboard-of-marketing-7fnz.vercel.app/",
+    repoUrl: "https://github.com/rayenouerghui/Dashboard-of-Marketing",
+    detailedContent: `## Overview
+
+A comprehensive Next.js 16 dashboard application for AIESEC, providing two distinct interfaces: an Admin Dashboard for managing leads, opportunities, and analytics, and a Member Dashboard for accessing resources, sales information, and real-time attraction progress.
+
+## Key Features
+
+- Real-time Lead Tracking with Google Sheets integration
+- University-Specific Rankings with per-university lead counting
+- Attraction Management with automatic cleanup after one week
+- Member Performance with real-time leaderboards (30-second polling)
+- Cross-Device Sync with data persisted in Google Sheets
+- Source Label Filtering to exclude non-person entries
+- Admin Dashboard with KPI cards, recent leads table, and analytics charts
+- Member Dashboard with attraction tabs, goal progress, and sales information
+
+## Tech Stack
+
+- Next.js 16.1.6 (40%) — App Router, server components, API routes
+- React 19.2.0 (30%) — UI components, client-side interactivity
+- TypeScript 5.9.3 (15%) — Type safety across the application
+- Tailwind CSS 4.1.17 (10%) — Styling and responsive design
+- Google Sheets API (5%) — Real-time data synchronization`,
+    technologies: "Next.js,React,TypeScript,Tailwind CSS,Google Sheets API,ApexCharts,FullCalendar",
+    languages: [
+      { name: "Next.js", percentage: 40, color: "#000000", icon: "nextjs" },
+      { name: "React", percentage: 30, color: "#61DAFB", icon: "react" },
+      { name: "TypeScript", percentage: 15, color: "#3178C6", icon: "typescript" },
+      { name: "Tailwind CSS", percentage: 10, color: "#06B6D4", icon: "tailwindcss" },
+      { name: "Google Sheets API", percentage: 5, color: "#0F9D58", icon: "google" },
+    ],
+    createdAt: "2025-11-01",
+  },
+  {
+    id: "5",
     title: "WatchOS — Bare-Metal Operating System",
     description:
       "An independent 64-bit x86 operating system written from scratch. It includes GRUB boot support, interrupt handling, memory management, scheduling, a VGA interface, drivers, and an interactive Snake demo.",
