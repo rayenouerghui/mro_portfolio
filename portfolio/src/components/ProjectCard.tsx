@@ -68,12 +68,6 @@ export default function ProjectCard({ project }: { project: Project }) {
             </span>
           </div>
         )}
-        <span
-          className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold"
-          style={{ background: `${accent}22`, border: `1px solid ${accent}55`, color: accent }}
-        >
-          {project.category}
-        </span>
         <div
           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2"
           style={{ background: "rgba(10,15,22,0.78)" }}
