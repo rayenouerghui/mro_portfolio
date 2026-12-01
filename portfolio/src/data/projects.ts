@@ -2,6 +2,50 @@ import type { Project } from "../types";
 
 export const PROJECTS: Project[] = [
   {
+    id: "0",
+    title: "DelivOps — Delivery Operations Platform",
+    description:
+      "A production-grade Delivery Operations & Fleet Management SaaS platform with intelligent dispatching, real-time GPS tracking, multi-tenant architecture, and comprehensive delivery management for restaurants and businesses managing their own courier fleets.",
+    category: "DevOps",
+    thumbnailUrl: "/delivops-preview.png",
+    repoUrl: "https://github.com/rayenouerghui/DelivOps",
+    detailedContent: `## Overview
+
+DelivOps is a production-grade Delivery Operations & Fleet Management SaaS platform built with modern DevOps practices. It provides intelligent dispatching, real-time GPS tracking, multi-tenant architecture, and comprehensive delivery management for restaurants and businesses managing their own courier fleets.
+
+## Key Features
+
+- Live Map with full-screen Leaflet map, courier markers with status, real OSRM road routes
+- Intelligent Dispatch with manual assignment, one-click recommendation, or fully automatic dispatch
+- ETA Calculation per transport mode (car, moped, bicycle, walking) via OSRM with overdue alerts
+- Courier Shifts with auto-close after inactivity and Telegram reminders
+- Proof of Delivery with GPS verification + photo, anomaly flags, and manager-side viewer
+- Customer Tracking with embeddable widget and hosted tracking page
+- POS Integrations (Poster webhook + HMAC, iiko polling with backoff)
+- Notifications via Telegram Bot and Firebase FCM
+- Analytics with delivery stats, courier efficiency, and history with date filters
+
+## Tech Stack
+
+- NestJS (30%) — Modular monolith with 25+ modules, REST API, WebSocket Gateway
+- Next.js 14 (20%) — Manager dashboard with App Router, shadcn/ui, Tailwind CSS
+- React Native + Expo (15%) — Courier app with background GPS tracking
+- PostgreSQL + PostGIS (15%) — Primary database with geospatial extensions
+- Redis (10%) — Cache layer, job queues (Bull), WebSocket pub-sub
+- TypeScript (10%) — Type safety across the entire stack`,
+    technologies: "NestJS,Next.js,React Native,PostgreSQL,PostGIS,Redis,TypeScript,Prisma,OSRM,Leaflet",
+    languages: [
+      { name: "NestJS", percentage: 30, color: "#E0234E", icon: "nestjs" },
+      { name: "Next.js", percentage: 20, color: "#000000", icon: "nextjs" },
+      { name: "React Native", percentage: 15, color: "#61DAFB", icon: "react" },
+      { name: "PostgreSQL", percentage: 15, color: "#336791", icon: "postgresql" },
+      { name: "Redis", percentage: 10, color: "#DC382D", icon: "redis" },
+      { name: "TypeScript", percentage: 10, color: "#3178C6", icon: "typescript" },
+    ],
+    createdAt: "2025-12-01",
+    highlighted: true,
+  },
+  {
     id: "1",
     title: "NextGen Web Platform",
     description:

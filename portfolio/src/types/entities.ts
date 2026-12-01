@@ -17,6 +17,7 @@ export interface Project {
   technologies: string;
   languages: ProjectLanguage[];
   createdAt: string;
+  highlighted?: boolean;
 }
 
 export interface Experience {
