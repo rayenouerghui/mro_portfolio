@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowSquareOut, GithubLogo, Play, Spinner } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowSquareOut, GithubLogo, Play } from "@phosphor-icons/react";
 import NavBar from "../components/NavBar";
 import { PROJECTS } from "../data/projects";
 import type { ProjectLanguage } from "../types";
@@ -56,57 +56,11 @@ export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const project = PROJECTS.find((p) => p.id === id);
-  const [readme, setReadme] = useState<string | null>(null);
-  const [readmeLoading, setReadmeLoading] = useState(false);
-  const [readmeError, setReadmeError] = useState(false);
 
   // Scroll to top on mount or when project changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
-
-  // Fetch README from GitHub
-  useEffect(() => {
-    if (!project?.repoUrl) return;
-
-    const fetchReadme = async () => {
-      setReadmeLoading(true);
-      setReadmeError(false);
-
-      try {
-        // Extract owner and repo from GitHub URL
-        const match = project.repoUrl?.match(/github\.com\/([^/]+)\/([^/]+)/);
-        if (!match) {
-          setReadmeError(true);
-          setReadmeLoading(false);
-          return;
-        }
-
-        const [, owner, repo] = match;
-        const response = await fetch(
-          `https://api.github.com/repos/${owner}/${repo}/readme`
-        );
-
-        if (!response.ok) {
-          setReadmeError(true);
-          setReadmeLoading(false);
-          return;
-        }
-
-        const data = await response.json();
-        // GitHub API returns base64 encoded content
-        const content = atob(data.content);
-        setReadme(content);
-      } catch (error) {
-        console.error("Failed to fetch README:", error);
-        setReadmeError(true);
-      } finally {
-        setReadmeLoading(false);
-      }
-    };
-
-    fetchReadme();
-  }, [project?.repoUrl]);
 
   if (!project) {
     return (
@@ -216,39 +170,6 @@ export default function ProjectDetailPage() {
 
         {/* Divider */}
         <div className="h-px mb-10" style={{ background: "hsl(210,12%,20%)" }} />
-
-        {/* GitHub README */}
-        {project.repoUrl && (
-          <div className="mb-10">
-            <p className="font-mono text-xs uppercase tracking-widest mb-5" style={{ color: accent }}>
-              GitHub README
-            </p>
-            {readmeLoading && (
-              <div className="flex items-center gap-3 text-gray-400 text-sm">
-                <Spinner size={16} className="animate-spin" />
-                Loading README...
-              </div>
-            )}
-            {readmeError && (
-              <p className="font-sans text-gray-500 text-sm">
-                Unable to load README from GitHub.
-              </p>
-            )}
-            {readme && !readmeLoading && (
-              <div
-                className="p-6 rounded-xl border overflow-auto max-h-96"
-                style={{
-                  background: "hsl(210,18%,12%)",
-                  borderColor: `${accent}20`,
-                }}
-              >
-                <pre className="font-mono text-xs text-gray-300 whitespace-pre-wrap leading-relaxed">
-                  {readme}
-                </pre>
-              </div>
-            )}
-          </div>
-        )}
 
         {/* Detailed content — markdown-like renderer */}
         <div className="space-y-1">
