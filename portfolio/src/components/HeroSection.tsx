@@ -4,6 +4,7 @@ import {
   Terminal, Cloud, GitBranch, Cpu,
 } from "@phosphor-icons/react";
 import gsap from "gsap";
+import { PROJECTS } from "../data/projects";
 
 const PHOTO_URL = "https://c.animaapp.com/mn4m7hcrbcqcdh/img/uploaded-asset-1774359536626-0.png";
 
@@ -27,8 +28,8 @@ const TECH_CHIPS = [
 ];
 
 const STATS = [
-  { value: "3+",  label: "Years Exp",  accent: "hsl(182,66%,54%)" },
-  { value: "4",   label: "Projects",   accent: "hsl(216,97%,60%)" },
+  { value: "6 Months", label: "Experience", accent: "hsl(182,66%,54%)" },
+  { value: String(PROJECTS.length), label: "Projects", accent: "hsl(216,97%,60%)" },
   { value: "3+",  label: "Certs",      accent: "hsl(270,60%,70%)" },
   { value: "∞",   label: "Coffee ☕",  accent: "hsl(36,100%,52%)" },
 ];
