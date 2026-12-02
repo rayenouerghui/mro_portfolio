@@ -15,15 +15,25 @@ DelivOps is a production-grade Delivery Operations & Fleet Management SaaS platf
 
 ## Key Features
 
-- Live Map with full-screen Leaflet map, courier markers with status, real OSRM road routes
-- Intelligent Dispatch with manual assignment, one-click recommendation, or fully automatic dispatch
-- ETA Calculation per transport mode (car, moped, bicycle, walking) via OSRM with overdue alerts
-- Courier Shifts with auto-close after inactivity and Telegram reminders
-- Proof of Delivery with GPS verification + photo, anomaly flags, and manager-side viewer
-- Customer Tracking with embeddable widget and hosted tracking page
-- POS Integrations (Poster webhook + HMAC, iiko polling with backoff)
+- Live map with full-screen Leaflet map, courier markers with status, real OSRM road routes
+- Intelligent dispatch with manual assignment, one-click recommendation, or fully automatic dispatch
+- ETA calculation per transport mode (car, moped, bicycle, walking) via OSRM with overdue alerts
+- Courier shifts with auto-close after inactivity and Telegram reminders
+- Proof of delivery with GPS verification + photo, anomaly flags, and manager-side viewer
+- Customer tracking with embeddable widget and hosted tracking page
+- POS integrations (Poster webhook + HMAC, iiko polling with backoff)
 - Notifications via Telegram Bot and Firebase FCM
 - Analytics with delivery stats, courier efficiency, and history with date filters
+
+## Architecture
+
+- Modular monolith with NestJS (25+ modules)
+- Multi-tenant by design with establishment_id on every table
+- Event-driven async processing with Bull queues
+- PostgreSQL 15 + PostGIS for geospatial queries
+- Redis 7 for cache, job queues, and WebSocket pub-sub
+- Prometheus metrics with Grafana Cloud integration
+- 555+ automated tests with priority-zero merge blockers
 
 ## Tech Stack
 
@@ -61,13 +71,13 @@ A comprehensive modern PHP application organized with an MVC-style architecture 
 
 ## Key Features
 
-- Dynamic Content & User Authentication
-- Games Library & Ownership system
-- Real-time Delivery Tracking (MapLibre GL + Leaflet)
-- Events & Reservations management
-- Blog, Ratings & Reclamations module
-- Admin Dashboard (Backoffice)
-- AI module for automated reclamation analysis
+- E-commerce with game catalogue, categories, and purchase system
+- User system with authentication, profiles, and game library
+- Real-time delivery tracking with map integration
+- Admin panel with full CRUD for users, games, categories, deliveries
+- Modern UI with responsive gaming-themed design
+- Dockerized with one-command deployment via Docker Compose
+- CI/CD with automated testing and builds via GitHub Actions
 
 ## Tech Stack
 
@@ -102,11 +112,12 @@ A desktop 2D platformer game built in C with SDL 1.2, using classic game archite
 
 ## Key Features
 
-- Animated Player Sprites & Movement Physics
-- Multiple Level Backgrounds with Loading Animations
-- Collectibles & Collision Detection System
-- Score Saving & Integrated Minigames
-- Menu System with Audio/Music Controls
+- Menu and options system with audio/music controls and background preview
+- Player selection screen with animated sprites (idle/walk/left/right)
+- Multiple level backgrounds with loading animation and finish sequence
+- Collectibles/entities with collision detection
+- Score saving to scores.txt and integrated minigames (enigma/tictactoe)
+- Dockerfile provided to build and run in contained environment
 
 ## Tech Stack
 
@@ -132,15 +143,16 @@ A desktop 2D platformer game built in C with SDL 1.2, using classic game archite
     repoUrl: "https://github.com/rayenouerghui/securite-trotinnete",
     detailedContent: `## Overview
 
-An embedded security system for electric scooters using a PIC microcontroller, with complete hardware/software integration simulated in Proteus 8.
+An embedded safety control system for electric scooters featuring automatic obstacle detection, emergency braking, and smart charging management. Built for the PIC16F877A microcontroller.
 
 ## Key Features
 
-- Helmet Detection System (sensor-based)
-- Speed Monitoring & Automatic Control
-- Anti-Theft Alarm System
-- LCD Display Interface for real-time feedback
-- Real-time Safety Alerts
+- Automatic emergency braking when obstacles are detected (distance < 30cm)
+- PWM-based motor control with smooth acceleration/deceleration
+- Smart charging system with timer and status indicators
+- LCD display (16x2) for real-time system feedback
+- Security mode to enable/disable safety features
+- Interactive 3D web demo for portfolio presentation
 
 ## Tech Stack
 
@@ -170,14 +182,14 @@ A comprehensive Next.js 16 dashboard application for AIESEC, providing two disti
 
 ## Key Features
 
-- Real-time Lead Tracking with Google Sheets integration
-- University-Specific Rankings with per-university lead counting
-- Attraction Management with automatic cleanup after one week
-- Member Performance with real-time leaderboards (30-second polling)
-- Cross-Device Sync with data persisted in Google Sheets
-- Source Label Filtering to exclude non-person entries
-- Admin Dashboard with KPI cards, recent leads table, and analytics charts
-- Member Dashboard with attraction tabs, goal progress, and sales information
+- Tracks digital and in-person attraction separately
+- Groups performance by member, university, programme, referral source, and time period
+- Calculates signup, application, approval, and realization measures
+- Server-side GraphQL clients retrieve lead, application, and opportunity information
+- Server-side Google Sheets access loads physical and digital lead data
+- Admin uploads accept PDF and image formats up to 10 MB
+- Zod validates API request payloads with user-provided text sanitization
+- Public member opportunity submissions use per-IP rate limiting and honeypot field
 
 ## Tech Stack
 
@@ -211,13 +223,17 @@ WatchOS is a custom bare-metal operating system for the x86_64 architecture. It 
 
 ## Key Features
 
-- Multiboot2-compatible 64-bit kernel
+- Multiboot2-compatible x86_64 kernel
 - VGA text-mode interface with custom menu and ASCII logo
-- PIT timer, keyboard IRQ, PIC, and CPU exception handling
-- Physical memory manager, 4-level paging, and dynamic heap allocator
-- Process control blocks and round-robin task scheduling
-- Assembly context switching and hardware interrupt routing
-- System uptime, memory statistics, and interactive Snake demo
+- PIT timer and programmable interrupt controller support
+- Keyboard input through hardware IRQs
+- CPU exception and interrupt handling
+- Physical memory manager and 4-level paging
+- Dynamic heap allocator with block coalescing
+- Process control blocks and round-robin scheduling
+- Context switching in assembly
+- System uptime and memory statistics
+- Interactive Snake demo
 
 ## Technology
 
