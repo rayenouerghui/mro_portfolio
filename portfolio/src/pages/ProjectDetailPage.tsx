@@ -57,6 +57,11 @@ export default function ProjectDetailPage() {
   const navigate = useNavigate();
   const project = PROJECTS.find((p) => p.id === id);
 
+  // Scroll to top on mount or when project changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+
   if (!project) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
