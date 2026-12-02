@@ -9,7 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PHOTO_URL = "/pic 2.png";
+const PHOTO_URL = "/pic-2.png";
 
 const INFO_PILLS = [
   { icon: GraduationCap, label: "ESPRIT University",       accent: "hsl(216,97%,60%)" },
@@ -128,7 +128,7 @@ export default function AboutSection() {
                   src={PHOTO_URL}
                   alt="Med Rayen Ouerghui"
                   className="w-full object-cover block"
-                  style={{ aspectRatio: "3/4", filter: "contrast(1.05) brightness(1.02)", objectPosition: "45% top" }}
+                  style={{ aspectRatio: "3/4", filter: "contrast(1.05) brightness(1.02)", objectPosition: "center top" }}
                 />
                 <div className="absolute bottom-0 left-0 right-0 z-20 p-4"
                   style={{ background: "linear-gradient(to top, rgba(10,18,28,0.95) 0%, rgba(10,18,28,0.6) 60%, transparent 100%)" }}>
