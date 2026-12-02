@@ -28,7 +28,7 @@ const TECH_CHIPS = [
 ];
 
 const STATS = [
-  { value: "6 Months", label: "Experience", accent: "hsl(182,66%,54%)" },
+  { value: "1+", label: "Years Exp", accent: "hsl(182,66%,54%)" },
   { value: String(PROJECTS.length), label: "Projects", accent: "hsl(216,97%,60%)" },
   { value: "3+",  label: "Certs",      accent: "hsl(270,60%,70%)" },
   { value: "∞",   label: "Coffee ☕",  accent: "hsl(36,100%,52%)" },

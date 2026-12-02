@@ -27,7 +27,7 @@ const HIGHLIGHT_CARDS = [
 ];
 
 const STAT_CARDS = [
-  { value: "6 Months", label: "Experience",       accent: "hsl(182,66%,54%)", icon: Rocket },
+  { value: "1+", label: "Years Exp",       accent: "hsl(182,66%,54%)", icon: Rocket },
   { value: String(PROJECTS.length),   label: "Projects",        accent: "hsl(216,97%,60%)", icon: Code },
   { value: "3+",  label: "Certs",          accent: "hsl(270,60%,70%)", icon: GraduationCap },
   { value: "3",   label: "Cloud Platforms", accent: "hsl(36,100%,52%)", icon: Cloud },
