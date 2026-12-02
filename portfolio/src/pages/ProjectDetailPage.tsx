@@ -235,26 +235,30 @@ function LangBar({ lang, index }: { lang: ProjectLanguage; index: number }) {
     return () => clearTimeout(timeout);
   }, [lang.percentage, lang.name, index]);
 
+  // Many language colours (e.g. GitHub's) are very dark and vanish on a dark UI,
+  // so lighten them for icons, text and bars while keeping the hue.
+  const vivid = `color-mix(in srgb, ${lang.color} 55%, white)`;
+
   return (
-    <div className="flex items-center gap-3.5">
+    <div className="flex items-center gap-4">
       <div
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
         style={{
-          background: tint(lang.color, 10),
-          border: `1px solid ${tint(lang.color, 20)}`,
+          background: tint(vivid, 14),
+          border: `1px solid ${tint(vivid, 35)}`,
         }}
       >
         <i
           aria-hidden="true"
-          className={`devicon-${lang.icon}-plain colored`}
-          style={{ fontSize: 18 }}
+          className={`devicon-${lang.icon}-plain`}
+          style={{ fontSize: 24, color: vivid }}
         />
       </div>
 
       <div className="flex-1">
         <div className="mb-1.5 flex items-baseline justify-between">
-          <span className="font-mono text-xs text-gray-300">{lang.name}</span>
-          <span className="font-mono text-xs font-semibold" style={{ color: lang.color }}>
+          <span className="font-sans text-sm font-medium text-gray-200">{lang.name}</span>
+          <span className="font-mono text-xs font-semibold" style={{ color: vivid }}>
             {lang.percentage}%
           </span>
         </div>
@@ -271,8 +275,8 @@ function LangBar({ lang, index }: { lang: ProjectLanguage; index: number }) {
             className="h-full rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none"
             style={{
               width: `${width}%`,
-              background: `linear-gradient(90deg, ${tint(lang.color, 55)} 0%, ${lang.color} 100%)`,
-              boxShadow: `0 0 8px ${tint(lang.color, 40)}`,
+              background: `linear-gradient(90deg, ${tint(vivid, 75)} 0%, ${vivid} 100%)`,
+              boxShadow: `0 0 8px ${tint(vivid, 35)}`,
             }}
           />
         </div>
@@ -374,22 +378,6 @@ export default function ProjectDetailPage() {
 
         {/* Header */}
         <header className="mb-10">
-          <span
-            className="mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest"
-            style={{
-              color: accent,
-              background: tint(accent, 12),
-              border: `1px solid ${tint(accent, 30)}`,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ background: accent }}
-            />
-            {project.category}
-          </span>
-
           <h1
             className="font-serif font-bold text-foreground"
             style={{ fontSize: "clamp(2rem,4.5vw,3.25rem)", letterSpacing: "-0.025em", lineHeight: 1.15 }}
