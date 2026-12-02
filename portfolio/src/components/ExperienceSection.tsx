@@ -1,16 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Briefcase,
-  CheckCircle,
-  Certificate,
-  CalendarBlank,
-  Cloud,
-  TreeStructure,
-  Cube,
-  GitBranch,
-  Pulse,
-  Terminal,
-} from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Briefcase, CheckCircle, Certificate, CalendarBlank } from "@phosphor-icons/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -35,31 +24,67 @@ const WORK = [
 ] as const;
 
 /* ── Skills data ─────────────────────────────────────── */
-/* `pct` is kept as your self-assessment; it is converted to a level below.  */
-type SkillCat = {
-  label: string;
-  accent: string;
-  icon: React.ElementType;
-  skills: { name: string; pct: number }[];
-};
+/* `icon` is the Devicon slug. Logos are loaded as SVGs; if one fails to load,
+   a clean monogram is shown instead, so nothing ever renders blank. */
+type Skill = { name: string; icon: string };
+type SkillCat = { label: string; accent: string; skills: Skill[] };
 
 const SKILL_CATS: SkillCat[] = [
-  { label: "Cloud Platforms",            accent: "hsl(36,100%,52%)",  icon: Cloud,         skills: [{ name: "AWS", pct: 75 }, { name: "OCI", pct: 85 }, { name: "Azure", pct: 60 }, { name: "Linux", pct: 88 }] },
-  { label: "Infrastructure as Code",     accent: "hsl(270,60%,70%)",  icon: TreeStructure, skills: [{ name: "Terraform", pct: 78 }, { name: "Ansible", pct: 70 }, { name: "CloudFormation", pct: 65 }, { name: "Pulumi", pct: 55 }] },
-  { label: "Containers & Orchestration", accent: "hsl(200,80%,55%)",  icon: Cube,          skills: [{ name: "Docker", pct: 88 }, { name: "Kubernetes", pct: 80 }, { name: "Helm", pct: 72 }, { name: "Podman", pct: 65 }] },
-  { label: "CI/CD & Automation",         accent: "hsl(182,66%,54%)",  icon: GitBranch,     skills: [{ name: "GitHub Actions", pct: 85 }, { name: "Jenkins", pct: 75 }, { name: "GitLab CI", pct: 72 }, { name: "ArgoCD", pct: 68 }] },
-  { label: "Monitoring & Observability", accent: "hsl(144,45%,48%)",  icon: Pulse,         skills: [{ name: "Prometheus", pct: 75 }, { name: "Grafana", pct: 78 }, { name: "ELK Stack", pct: 68 }, { name: "Datadog", pct: 60 }] },
-  { label: "Languages & Scripting",      accent: "hsl(216,97%,60%)",  icon: Terminal,      skills: [{ name: "Python", pct: 82 }, { name: "Bash", pct: 88 }, { name: "PHP", pct: 75 }, { name: "JavaScript", pct: 70 }] },
+  {
+    label: "Cloud Platforms", accent: "hsl(36,100%,52%)",
+    skills: [
+      { name: "AWS", icon: "amazonwebservices" },
+      { name: "OCI", icon: "oracle" },
+      { name: "Azure", icon: "azure" },
+      { name: "Linux", icon: "linux" },
+    ],
+  },
+  {
+    label: "Infrastructure as Code", accent: "hsl(270,60%,70%)",
+    skills: [
+      { name: "Terraform", icon: "terraform" },
+      { name: "Ansible", icon: "ansible" },
+      { name: "CloudFormation", icon: "amazonwebservices" },
+      { name: "Pulumi", icon: "pulumi" },
+    ],
+  },
+  {
+    label: "Containers & Orchestration", accent: "hsl(200,80%,55%)",
+    skills: [
+      { name: "Docker", icon: "docker" },
+      { name: "Kubernetes", icon: "kubernetes" },
+      { name: "Helm", icon: "helm" },
+      { name: "Podman", icon: "podman" },
+    ],
+  },
+  {
+    label: "CI/CD & Automation", accent: "hsl(182,66%,54%)",
+    skills: [
+      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Jenkins", icon: "jenkins" },
+      { name: "GitLab CI", icon: "gitlab" },
+      { name: "ArgoCD", icon: "argocd" },
+    ],
+  },
+  {
+    label: "Monitoring & Observability", accent: "hsl(144,45%,48%)",
+    skills: [
+      { name: "Prometheus", icon: "prometheus" },
+      { name: "Grafana", icon: "grafana" },
+      { name: "ELK Stack", icon: "elasticsearch" },
+      { name: "Datadog", icon: "datadog" },
+    ],
+  },
+  {
+    label: "Languages & Scripting", accent: "hsl(216,97%,60%)",
+    skills: [
+      { name: "Python", icon: "python" },
+      { name: "Bash", icon: "bash" },
+      { name: "PHP", icon: "php" },
+      { name: "JavaScript", icon: "javascript" },
+    ],
+  },
 ];
-
-const LEVELS = [
-  { min: 85, label: "Advanced",     segments: 4 },
-  { min: 70, label: "Proficient",   segments: 3 },
-  { min: 60, label: "Intermediate", segments: 2 },
-  { min: 0,  label: "Familiar",     segments: 1 },
-] as const;
-
-const levelFor = (pct: number) => LEVELS.find((l) => pct >= l.min) ?? LEVELS[LEVELS.length - 1];
 
 const CERTS = [
   {
@@ -85,37 +110,47 @@ const CERTS = [
   },
 ];
 
-/* ── Level indicator (segmented meter) ───────────────── */
-function LevelMeter({ pct, accent }: { pct: number; accent: string }) {
-  const level = levelFor(pct);
+/* ── Product logo ────────────────────────────────────── */
+const deviconUrl = (slug: string) =>
+  `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${slug}/${slug}-original.svg`;
+
+function SkillLogo({ name, icon, accent }: { name: string; icon: string; accent: string }) {
+  const [failed, setFailed] = useState(false);
+
   return (
     <span
-      role="img"
-      aria-label={`${level.label} level`}
-      title={level.label}
-      className="flex shrink-0 items-center gap-1"
+      aria-hidden="true"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+      style={{
+        background: failed ? tint(accent, 14) : "hsl(210,20%,95%)",
+        border: failed ? `1px solid ${tint(accent, 30)}` : "1px solid hsl(210,20%,100%)",
+      }}
     >
-      {LEVELS.map((_, i) => (
-        <span
-          key={i}
-          className="h-1.5 w-4 rounded-full"
-          style={{
-            background: i < level.segments ? accent : "hsl(210,12%,22%)",
-            boxShadow: i < level.segments ? `0 0 6px ${tint(accent, 40)}` : "none",
-          }}
+      {failed ? (
+        <span className="font-mono text-xs font-bold" style={{ color: accent }}>
+          {name.slice(0, 2).toUpperCase()}
+        </span>
+      ) : (
+        <img
+          src={deviconUrl(icon)}
+          alt=""
+          width={22}
+          height={22}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="h-[22px] w-[22px] object-contain"
         />
-      ))}
+      )}
     </span>
   );
 }
 
 /* ── Skill Category Card ─────────────────────────────── */
-function SkillCategoryCard({ label, accent, icon: Icon, skills }: SkillCat) {
-  const sorted = useMemo(() => [...skills].sort((a, b) => b.pct - a.pct), [skills]);
-
+function SkillCategoryCard({ label, accent, skills }: SkillCat) {
   return (
     <article
-      className="skill-card group relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--card-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="skill-card group relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--card-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       style={
         {
           "--card-accent": tint(accent, 45),
@@ -124,70 +159,31 @@ function SkillCategoryCard({ label, accent, icon: Icon, skills }: SkillCat) {
         } as React.CSSProperties
       }
     >
-      {/* Soft accent glow in the corner */}
+      {/* Top accent line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-60 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: `radial-gradient(circle, ${tint(accent, 16)} 0%, transparent 70%)` }}
+        className="absolute inset-x-0 top-0 h-px"
+        style={{ background: `linear-gradient(90deg, transparent, ${tint(accent, 70)}, transparent)` }}
       />
 
-      {/* Header */}
-      <header className="relative mb-5 flex items-center gap-3.5">
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-          style={{ background: tint(accent, 13), border: `1px solid ${tint(accent, 30)}` }}
-        >
-          <Icon size={22} weight="duotone" aria-hidden="true" style={{ color: accent }} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <h4 className="font-serif text-base font-semibold leading-snug text-foreground">{label}</h4>
-          <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-gray-500">
-            {skills.length} tools
-          </p>
-        </div>
-      </header>
+      <h4 className="mb-5 flex items-center gap-3 font-serif text-base font-semibold text-foreground">
+        <span aria-hidden="true" className="h-5 w-1 rounded-full" style={{ background: accent }} />
+        {label}
+      </h4>
 
-      <div className="relative mb-4 h-px" style={{ background: "hsl(210,12%,20%)" }} />
-
-      {/* Skills */}
-      <ul className="relative flex flex-col gap-2">
-        {sorted.map((s) => (
+      <ul className="flex flex-wrap gap-2.5">
+        {skills.map((s) => (
           <li
             key={s.name}
-            className="flex items-center justify-between gap-4 rounded-lg px-3.5 py-2.5 transition-colors"
-            style={{ background: "hsl(210,18%,15%)", border: "1px solid hsl(210,12%,19%)" }}
+            className="flex items-center gap-2.5 rounded-xl py-1.5 pl-1.5 pr-3.5"
+            style={{ background: "hsl(210,18%,15%)", border: "1px solid hsl(210,12%,21%)" }}
           >
+            <SkillLogo name={s.name} icon={s.icon} accent={accent} />
             <span className="font-sans text-sm font-medium text-gray-200">{s.name}</span>
-            <LevelMeter pct={s.pct} accent={accent} />
           </li>
         ))}
       </ul>
     </article>
-  );
-}
-
-/* ── Legend ──────────────────────────────────────────── */
-function SkillsLegend() {
-  return (
-    <ul
-      aria-label="Proficiency levels"
-      className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-gray-400"
-    >
-      {LEVELS.map((l) => (
-        <li key={l.label} className="flex items-center gap-2">
-          <span aria-hidden="true" className="flex gap-0.5">
-            {LEVELS.map((_, i) => (
-              <span
-                key={i}
-                className="h-1.5 w-2.5 rounded-full"
-                style={{ background: i < l.segments ? "hsl(210,10%,70%)" : "hsl(210,12%,24%)" }}
-              />
-            ))}
-          </span>
-          {l.label}
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -263,7 +259,6 @@ function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
 /* ── ExperienceSection ───────────────────────────────── */
 export default function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const totalTools = SKILL_CATS.reduce((n, c) => n + c.skills.length, 0);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -329,16 +324,10 @@ export default function ExperienceSection() {
 
         {/* Technical Skills */}
         <div className="mb-20">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-            <div>
-              <SubHeader icon={CheckCircle} label="Technical Skills" accent="hsl(182,66%,54%)" />
-              <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-gray-400">
-                {totalTools} tools across {SKILL_CATS.length} areas of cloud, infrastructure and automation,
-                grouped by domain and ordered by proficiency.
-              </p>
-            </div>
-            <SkillsLegend />
-          </div>
+          <SubHeader icon={CheckCircle} label="Technical Skills" accent="hsl(182,66%,54%)" />
+          <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-gray-400">
+            Platforms and tools I use across cloud, infrastructure and automation.
+          </p>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {SKILL_CATS.map((cat) => (
