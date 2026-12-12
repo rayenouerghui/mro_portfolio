@@ -24,13 +24,13 @@ type WorkItem = {
 const WORK: WorkItem[] = [
   {
     id: "w2",
-    title: "Software Developer",
+    title: "Software Developer — Freelance Maintenance",
     organization: "Genical",
     logo: "/genical-logo.jpeg",
     startDate: "01 Jun 2026",
-    endDate: "01 Oct 2026",
-    duration: "4 months",
-    description: "Developed CandyBar, a production kiosk queue-display system deployed on Raspberry Pi Zero 2 W devices, with live web administration and customer provisioning workflows.",
+    endDate: null,
+    duration: "4-month development + ongoing maintenance",
+    description: "Developed CandyBar, a production kiosk queue-display system that is currently in the market and deployed on Raspberry Pi Zero 2 W devices. I am continuing to support and maintain the live product under freelance collaboration with Genical.",
     highlights: [
       "Built and improved the PIN-protected web admin panel with first-login security prompts and secure logo, background, audio and font uploads",
       "Worked on customer onboarding and WiFi provisioning so newly delivered kiosks can connect to a customer's network and expose their management interface",
@@ -38,6 +38,7 @@ const WORK: WorkItem[] = [
       "Consolidated application data under one canonical directory and implemented migrations for existing installations",
       "Created a read-only device audit tool to investigate memory, swap, storage and runtime errors on deployed Raspberry Pi devices",
       "Tested changes in isolated environments and reviewed small commits before production release",
+      "Currently provide ongoing freelance maintenance for the live market product, including fixes, updates and field-support improvements",
     ],
   },
   {
