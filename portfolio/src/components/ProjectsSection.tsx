@@ -9,23 +9,22 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FILTERS = [
   "All",
-  "Web Platform",
-  "E-commerce",
-  "Dashboard",
-  "DevOps",
+  "Web",
   "Software",
+  "DevOps",
   "Systems",
 ] as const;
 
 function getProjectFilter(category: string): string {
-  if (category === "E-commerce Platform") return "E-commerce";
-  if (category === "Analytics Dashboard") return "Dashboard";
-  if (category === "CI/CD Platform" || category === "Delivery Platform")
-    return category === "CI/CD Platform" ? "DevOps" : "Web Platform";
+  if (
+    category === "E-commerce Platform" ||
+    category === "Analytics Dashboard" ||
+    category === "Delivery Platform"
+  ) return "Web";
   if (category === "2D Game") return "Software";
-  if (category === "Embedded System" || category === "Operating System")
-    return "Systems";
-  return "Web Platform";
+  if (category === "CI/CD Platform") return "DevOps";
+  if (category === "Embedded System" || category === "Operating System") return "Systems";
+  return "Web";
 }
 
 export default function ProjectsSection() {
