@@ -16,22 +16,12 @@ const ROLES = [
   "Embedded Developer",
 ];
 
-const TECH_CHIPS = [
-  { label: "AWS",        color: "hsl(36,100%,52%)" },
-  { label: "OCI",        color: "hsl(14,100%,55%)" },
-  { label: "Docker",     color: "hsl(200,75%,60%)" },
-  { label: "Kubernetes", color: "hsl(200,80%,55%)" },
-  { label: "CI/CD",      color: "hsl(182,66%,54%)" },
-  { label: "Python",     color: "hsl(216,97%,60%)" },
-  { label: "Terraform",  color: "hsl(270,60%,70%)" },
-  { label: "Linux",      color: "hsl(36,80%,55%)" },
-];
-
 const STATS = [
   { value: "1+", label: "Years Exp", accent: "hsl(182,66%,54%)" },
   { value: String(PROJECTS.length), label: "Projects", accent: "hsl(216,97%,60%)" },
   { value: "3+",  label: "Certs",      accent: "hsl(270,60%,70%)" },
   { value: "∞",   label: "Coffee ☕",  accent: "hsl(36,100%,52%)" },
+  { value: "1",   label: "Product Developed & Marketed", accent: "hsl(144,45%,48%)" },
 ];
 
 const BADGES = [
@@ -223,7 +213,6 @@ export default function HeroSection() {
   const leftRef   = useRef<HTMLDivElement>(null);
   const photoRef  = useRef<HTMLDivElement>(null);
   const cardRef   = useRef<HTMLDivElement>(null);
-  const chipsRef  = useRef<HTMLDivElement>(null);
   const statsRef  = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -237,8 +226,6 @@ export default function HeroSection() {
       .fromTo(badgeRefs.current[1], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.4")
       .fromTo(badgeRefs.current[2], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.4")
       .fromTo(badgeRefs.current[3], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.4")
-      .fromTo(chipsRef.current,  { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, "-=0.3")
-      .fromTo(statsRef.current,  { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.3")
       .fromTo(scrollRef.current, { opacity: 0 },         { opacity: 1, duration: 0.5 },       "-=0.2");
   }, []);
 
@@ -347,22 +334,6 @@ export default function HeroSection() {
               className="w-11 h-11 flex items-center justify-center rounded-lg border border-gray-700 text-gray-400 hover:text-foreground hover:border-blue transition-colors">
               <LinkedinLogo size={20} />
             </a>
-          </div>
-
-          {/* Tech chips */}
-          <div ref={chipsRef}>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-gray-600 mb-2">Tech Stack</p>
-            <div className="flex flex-wrap gap-2">
-              {TECH_CHIPS.map(({ label, color }) => (
-                <span
-                  key={label}
-                  className="px-3 py-1 rounded-full border text-xs font-mono transition-all hover:-translate-y-0.5 cursor-default"
-                  style={{ borderColor: `${color}44`, color, background: `${color}10` }}
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
           </div>
 
           {/* Stats */}

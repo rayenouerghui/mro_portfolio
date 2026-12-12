@@ -31,6 +31,7 @@ const STAT_CARDS = [
   { value: String(PROJECTS.length),   label: "Projects",        accent: "hsl(216,97%,60%)", icon: Code },
   { value: "3+",  label: "Certs",          accent: "hsl(270,60%,70%)", icon: GraduationCap },
   { value: "3",   label: "Cloud Platforms", accent: "hsl(36,100%,52%)", icon: Cloud },
+  { value: "1",   label: "Product Developed & Marketed", accent: "hsl(144,45%,48%)", icon: Rocket },
 ];
 
 export default function AboutSection() {

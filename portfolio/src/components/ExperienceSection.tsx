@@ -18,12 +18,12 @@ const WORK = [
     endDate: null,
     description: "Developed and maintained AIESEC's digital platforms while driving business development through partner engagement and events.",
     highlights: [
-      "Platform Development: Developed and maintained AIESEC's digital platforms and internal tools, supporting the organization's day-to-day operations",
-      "Platform Development: Designed and built dedicated admin and member dashboards using Next.js, React, TypeScript and Tailwind CSS",
-      "Platform Development: Engineered an exchange realisation dashboard in Google Apps Script, integrating the EXPA GraphQL API to retrieve application data",
-      "Business Development: Engaged with partners and presented AIESEC programs to develop new collaboration opportunities",
-      "Business Development: Cultivated and maintained partner relationships and contributed to lead generation",
-      "Business Development: Organized events to promote AIESEC programs and engage partners and participants",
+      "Developed and maintained AIESEC's digital platforms and internal tools, supporting the organization's day-to-day operations",
+      "Designed and built dedicated admin and member dashboards using Next.js, React, TypeScript and Tailwind CSS",
+      "Engineered an exchange realisation dashboard in Google Apps Script, integrating the EXPA GraphQL API to retrieve application data",
+      "Engaged with partners and presented AIESEC programs to develop new collaboration opportunities",
+      "Cultivated and maintained partner relationships and contributed to lead generation",
+      "Organized events to promote AIESEC programs and engage partners and participants",
     ],
   },
 ] as const;
@@ -262,34 +262,50 @@ function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
         <p className="font-sans text-[17px] sm:text-lg text-gray-200 leading-[1.85] mb-7">{exp.description}</p>
         {exp.highlights && exp.highlights.length > 0 && (
           <ul className="grid gap-3 lg:grid-cols-2">
-            {exp.highlights.map((h, i) => {
-              const [label, ...rest] = h.split(":");
-              const text = rest.join(":").trim();
-              const isPlatform = label === "Platform Development";
-              return (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 rounded-xl border px-4 py-4 text-[15px] sm:text-base leading-[1.7] text-gray-200"
-                  style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,11%)" }}
-                >
-                  <span
-                    className="mt-2 w-2 h-2 rounded-full shrink-0"
-                    style={{ background: isPlatform ? "hsl(216,97%,60%)" : "hsl(182,66%,54%)" }}
-                  />
-                  <span>
-                    <span
-                      className="mb-1 block text-sm font-bold uppercase tracking-[0.08em]"
-                      style={{ color: isPlatform ? "hsl(216,97%,68%)" : "hsl(182,66%,60%)" }}
-                    >
-                      {label}
-                    </span>
-                    {text}
-                  </span>
-                </li>
-              );
-            })}
+            {exp.highlights.map((h, i) => (
+              <li
+                key={i}
+                className="flex items-start gap-3 rounded-xl border px-4 py-4 text-[15px] sm:text-base leading-[1.7] text-gray-200"
+                style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,11%)" }}
+              >
+                <span
+                  className="mt-2 w-2 h-2 rounded-full shrink-0"
+                  style={{ background: i < 3 ? "hsl(216,97%,60%)" : "hsl(182,66%,54%)" }}
+                />
+                <span>{h}</span>
+              </li>
+            ))}
           </ul>
         )}
+
+        {/* Product metric */}
+        <div
+          className="mb-7 flex items-center justify-between gap-5 rounded-xl border px-5 py-4"
+          style={{
+            borderColor: "hsla(182,66%,54%,0.45)",
+            background: "linear-gradient(135deg, hsla(182,66%,54%,0.12), hsla(216,97%,60%,0.06))",
+          }}
+        >
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: "hsl(182,66%,64%)" }}>
+              Product Impact
+            </p>
+            <p className="mt-1.5 font-sans text-base font-semibold text-gray-100">
+              Products developed and brought to market
+            </p>
+          </div>
+          <span
+            className="flex h-14 min-w-14 shrink-0 items-center justify-center rounded-xl border font-serif text-3xl font-bold"
+            style={{
+              borderColor: "hsla(182,66%,54%,0.55)",
+              background: "hsla(182,66%,54%,0.14)",
+              color: "hsl(182,66%,64%)",
+              boxShadow: "0 0 24px hsla(182,66%,54%,0.12)",
+            }}
+          >
+            1
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -358,20 +374,6 @@ export default function ExperienceSection() {
             <div className="flex flex-col gap-6">
               {WORK.map((exp) => <TimelineNode key={exp.id} exp={exp} />)}
             </div>
-          </div>
-        </div>
-
-        {/* Technical Skills */}
-        <div className="mb-20">
-          <SubHeader icon={CheckCircle} label="Technical Skills" accent="hsl(182,66%,54%)" />
-          <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-gray-400">
-            Platforms and tools I use across cloud, infrastructure and automation.
-          </p>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {SKILL_CATS.map((cat) => (
-              <SkillCategoryCard key={cat.label} {...cat} />
-            ))}
           </div>
         </div>
 
