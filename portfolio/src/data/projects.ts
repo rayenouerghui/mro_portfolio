@@ -15,9 +15,35 @@ DelivOps solves the operational problem of coordinating restaurant deliveries ac
 
 ## Interface Preview
 
-The delivery manager interface brings live fleet maps, assignments, delivery progress, courier status, and operational analytics into one workspace.
+### Owner Dashboard
 
-![DelivOps delivery operations interface](/delivops-preview.png)
+The owner dashboard presents courier activity, live fleet position, operational analytics, and delivery management.
+
+![DelivOps couriers view](/delivops-couriers.png)
+
+![DelivOps live map](/delivops-map.png)
+
+![DelivOps analytics](/delivops-analytics.png)
+
+![DelivOps order management](/delivops-orders.png)
+
+### Courier App
+
+The mobile workflow covers login, active deliveries, navigation, proof of delivery, and courier performance.
+
+![DelivOps courier login](/delivops-courier-login.png)
+
+![DelivOps active delivery](/delivops-courier-active.png)
+
+![DelivOps navigation](/delivops-courier-navigation.png)
+
+![DelivOps courier statistics](/delivops-courier-stats.png)
+
+### Delivery Proof
+
+The platform keeps a visual audit trail for completed orders and proof verification.
+
+![DelivOps delivery proof](/delivops-history-proof.png)
 
 ## Key Features
 
@@ -77,9 +103,33 @@ NextGen Web Platform is a unified solution for fragmented gaming and delivery op
 
 ## Interface Preview
 
-The NextGen interface combines front-office discovery and transactional experiences with an administrator-oriented back office for games, users, deliveries, events, and complaints.
+### Homepage and Catalogue
 
-![NextGen Web Platform interface](/nextgen-preview.png)
+The front office provides product discovery and a complete gaming catalogue experience.
+
+![NextGen homepage](/nextgen-home.png)
+
+![NextGen game catalogue](/nextgen-catalogue.png)
+
+### Delivery Tracking
+
+Customers can follow delivery progress through real-time map updates and status information.
+
+![NextGen delivery tracking](/nextgen-delivery.png)
+
+### Admin Dashboard
+
+The back office provides CRUD management for users, games, categories, deliveries, and platform records.
+
+![NextGen admin dashboard](/nextgen-admin.png)
+
+### Docker Deployment
+
+The repository includes a containerized runtime with application and database services.
+
+![NextGen Docker containers](/nextgen-docker.png)
+
+![NextGen database management](/nextgen-database.png)
 
 ## Key Features
 
@@ -124,9 +174,23 @@ Wizards of War demonstrates how a complete interactive product can be built clos
 
 ## Interface Preview
 
-The game presents an animated menu, character selection, level scenes, collectibles, in-game status, and a complete desktop gameplay environment.
+### Main Menu
 
-![Wizards of War 2D platformer interface](/game-sdl.png)
+The README menu screenshot shows the animated desktop entry point and game options.
+
+![Wizards of War main menu](/wizards-menu.png)
+
+### Gameplay
+
+Gameplay demonstrates movement, level rendering, enemies, collectibles, health, scoring, and platform interaction.
+
+![Wizards of War gameplay](/wizards-gameplay.png)
+
+### Cloud Deployment Architecture
+
+The repository also documents a cloud-oriented deployment design for the project.
+
+![Wizards of War architecture](/wizards-architecture.png)
 
 ## Key Features
 
@@ -165,9 +229,17 @@ This project addresses the real safety and theft risks associated with electric 
 
 ## Interface Preview
 
-The Proteus interface visualizes motor behavior, obstacle response, speed feedback, helmet status, smart charging, alarms, and safety controls.
+### Interactive Demo
 
-![Trotinette embedded security interface](/trotinette-security.png)
+The repository web demo shows the 3D scooter interface and safety controls visually.
+
+![Trotinette 3D safety demo](/trotinette-screenshot.png)
+
+### Hardware Implementation
+
+The hardware setup captures the PIC microcontroller, LCD, sensors, motor control, LEDs, and wiring configuration.
+
+![Trotinette hardware setup](/trotinette-hardware.png)
 
 ## Key Features
 
@@ -285,11 +357,19 @@ The interface presents memory and system information directly from kernel-manage
 
 ![WatchOS system information](/watchos-system-info.png)
 
+### System Time
+
+The system time screen reads uptime and timer state directly from kernel components.
+
+![WatchOS system time](/watchos-system-time.png)
+
 ### Architecture
 
-The architecture evolves through boot, memory, process, and system service stages rather than relying on an existing operating system.
+The first phase describes boot and system structure; the second phase documents kernel subsystems and component relationships.
 
 ![WatchOS architecture phase 1](/watchos-architecture-1.jpg)
+
+![WatchOS architecture phase 2](/watchos-architecture-2.jpg)
 
 ## Key Features
 
