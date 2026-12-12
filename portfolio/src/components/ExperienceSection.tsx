@@ -9,13 +9,45 @@ gsap.registerPlugin(ScrollTrigger);
 const tint = (color: string, percent: number) =>
   `color-mix(in srgb, ${color} ${percent}%, transparent)`;
 
-const WORK = [
+type WorkItem = {
+  id: string;
+  title: string;
+  organization: string;
+  logo: string;
+  startDate: string;
+  endDate: string | null;
+  duration: string | null;
+  description: string;
+  highlights: readonly string[];
+};
+
+const WORK: WorkItem[] = [
+  {
+    id: "w2",
+    title: "Software Developer",
+    organization: "Genical",
+    logo: "/genical-logo.jpeg",
+    startDate: "Sep 2026",
+    endDate: "Dec 2026",
+    duration: "4 months",
+    description: "Developed CandyBar, a production kiosk queue-display system deployed on Raspberry Pi Zero 2 W devices, with live web administration and customer provisioning workflows.",
+    highlights: [
+      "Built and improved the PIN-protected web admin panel with first-login security prompts and secure logo, background, audio and font uploads",
+      "Worked on customer onboarding and WiFi provisioning so newly delivered kiosks can connect to a customer's network and expose their management interface",
+      "Hardened the embedded HTTP server with path containment checks and file-type allowlists",
+      "Consolidated application data under one canonical directory and implemented migrations for existing installations",
+      "Created a read-only device audit tool to investigate memory, swap, storage and runtime errors on deployed Raspberry Pi devices",
+      "Tested changes in isolated environments and reviewed small commits before production release",
+    ],
+  },
   {
     id: "w1",
     title: "IT Platform Developer & Business Development",
     organization: "AIESEC in Tunisia",
+    logo: "/aiesec-logo.png",
     startDate: "2024",
     endDate: "2027",
+    duration: null,
     description: "Developed and maintained AIESEC's digital platforms while driving business development through partner engagement and events.",
     highlights: [
       "Developed and maintained AIESEC's digital platforms and internal tools, supporting the organization's day-to-day operations",
@@ -26,7 +58,7 @@ const WORK = [
       "Organized events to promote AIESEC programs and engage partners and participants",
     ],
   },
-] as const;
+];
 
 /* ── Skills data ─────────────────────────────────────── */
 /* `icon` is the Devicon slug. Logos are loaded as SVGs; if one fails to load,
@@ -193,7 +225,7 @@ function SkillCategoryCard({ label, accent, skills }: SkillCat) {
 }
 
 /* ── Timeline Node ───────────────────────────────────── */
-function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
+function TimelineNode({ exp }: { exp: WorkItem }) {
   const [hovered, setHovered] = useState(false);
   const isCurrent = exp.endDate === null;
 
@@ -228,8 +260,8 @@ function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
               style={{ background: "hsl(210,20%,97%)", borderColor: "hsl(210,12%,82%)" }}
             >
               <img
-                src="/aiesec-logo.png"
-                alt="AIESEC logo"
+                src={exp.logo}
+                alt={`${exp.organization} logo`}
                 className="h-full w-full object-contain p-2"
                 loading="eager"
               />
@@ -247,6 +279,14 @@ function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
               <CalendarBlank size={14} aria-hidden="true" />
               {exp.startDate} — {exp.endDate ?? "Present"}
             </span>
+            {exp.duration && (
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[11px] font-mono font-semibold"
+                style={{ background: "hsla(216,97%,60%,0.1)", border: "1px solid hsla(216,97%,60%,0.35)", color: "hsl(216,97%,68%)" }}
+              >
+                {exp.duration}
+              </span>
+            )}
             {isCurrent && (
               <span
                 className="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold"
