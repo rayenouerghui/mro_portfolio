@@ -1,12 +1,12 @@
 import type { Project } from "../types";
 
-export const PROJECTS: Project[] = [
+const PROJECTS_SOURCE: Project[] = [
   {
     id: "0",
     title: "DelivOps — Delivery Operations Platform",
     description:
       "A production-grade Delivery Operations & Fleet Management SaaS platform with intelligent dispatching, real-time GPS tracking, multi-tenant architecture, and comprehensive delivery management for restaurants and businesses managing their own courier fleets.",
-    category: "DevOps",
+    category: "Delivery Platform",
     thumbnailUrl: "/delivops-preview.png",
     repoUrl: "https://github.com/rayenouerghui/DelivOps",
     detailedContent: `## Overview
@@ -67,14 +67,15 @@ The platform keeps a visual audit trail for completed orders and proof verificat
 - Prometheus metrics with Grafana Cloud integration
 - 555+ automated tests with priority-zero merge blockers
 
-## Tech Stack
+## Engineering Highlights
 
-- NestJS (30%) — Modular monolith with 25+ modules, REST API, WebSocket Gateway
-- Next.js 14 (20%) — Manager dashboard with App Router, shadcn/ui, Tailwind CSS
-- React Native + Expo (15%) — Courier app with background GPS tracking
-- PostgreSQL + PostGIS (15%) — Primary database with geospatial extensions
-- Redis (10%) — Cache layer, job queues (Bull), WebSocket pub-sub
-- TypeScript (10%) — Type safety across the entire stack`,
+- **25-module modular monolith** designed with strict service boundaries
+- **555 automated tests** protect critical delivery, tenant, dispatch, and geo-proof behavior
+- **Priority-zero test suites** act as merge blockers for release-critical failures
+- **Multi-tenant isolation** is enforced at every database table and API guard
+- **Real-time operations** combine Leaflet maps, OSRM routing, GPS verification, and WebSockets
+- **300-meter geo-proof verification** reduces fraudulent or inaccurate delivery evidence
+- **Docker, GitHub Actions, Prometheus, and Grafana Cloud** support reproducible delivery operations`,
     technologies: "NestJS,Next.js,React Native,PostgreSQL,PostGIS,Redis,TypeScript,Prisma,OSRM,Leaflet",
     languages: [
       { name: "NestJS", percentage: 30, color: "#E0234E", icon: "nestjs" },
@@ -92,7 +93,7 @@ The platform keeps a visual audit trail for completed orders and proof verificat
     title: "NextGen Web Platform",
     description:
       "A full-stack PHP MVC application covering gaming, deliveries, events, blog, and reclamations. Two UI domains: Frontoffice (users) and Backoffice (admin). Real-time delivery tracking with MapLibre GL and an AI module for reclamation analysis.",
-    category: "AI",
+    category: "E-commerce Platform",
     thumbnailUrl: "/nextgen-preview.png",
     liveDemoUrl:
       "https://nextgenweb.infinityfreeapp.com/view/frontoffice/index.php",
@@ -141,13 +142,14 @@ The repository includes a containerized runtime with application and database se
 - Dockerized with one-command deployment via Docker Compose
 - CI/CD with automated testing and builds via GitHub Actions
 
-## Tech Stack
+## Engineering Highlights
 
-- PHP (45%) — MVC architecture, backend logic
-- JavaScript (25%) — Frontend interactivity, maps
-- MySQL (15%) — Relational database
-- Python (10%) — AI/ML reclamation module
-- CSS (5%) — Styling & responsive design`,
+- **One modular platform** unifies e-commerce, users, games, deliveries, events, and customer complaints
+- **Separate front-office and back-office experiences** support both customers and administrators
+- **Real-time MapLibre tracking** gives users operational visibility instead of static status updates
+- **Docker Compose and GitHub Actions** provide a reproducible build and deployment workflow
+- **AI-assisted reclamation analysis** improves complaint triage
+- **Clear MVC boundaries** keep controllers, models, views, APIs, and database access organized`,
     technologies: "PHP,JavaScript,MySQL,Python,CSS,MapLibre GL,MVC",
     languages: [
       { name: "PHP", percentage: 45, color: "#777BB4", icon: "php" },
@@ -163,7 +165,7 @@ The repository includes a containerized runtime with application and database se
     title: "Wizards of War — 2D Platformer",
     description:
       "A desktop 2D platformer game written in C using SDL 1.2. Features animated sprites, multiple levels, collectibles, collision detection, minigames, score saving, and full audio controls.",
-    category: "Open Source",
+    category: "2D Game",
     thumbnailUrl: "/game-sdl.png",
     liveDemoUrl:
       "https://drive.google.com/file/d/1MIwTbxxGLvfyqpgrifOJV8s3TzfB3AhF/view?usp=sharing",
@@ -201,11 +203,14 @@ The repository also documents a cloud-oriented deployment design for the project
 - Score saving to scores.txt and integrated minigames (enigma/tictactoe)
 - Dockerfile provided to build and run in contained environment
 
-## Tech Stack
+## Engineering Highlights
 
-- C (85%) — Core game engine & logic
-- Assembly (10%) — Low-level optimizations
-- Makefile (5%) — Build system`,
+- **Complete C game loop** covers menus, gameplay, scoring, and state transitions
+- **Animated sprites and collision rules** implement movement and platform interactions
+- **Level, enemy, entity, and background systems** create multiple playable environments
+- **Persistent score handling** retains results outside the runtime session
+- **SDL 1.2 graphics, input, audio, and fonts** demonstrate low-level application integration
+- **Docker and Make targets** improve reproducibility across development environments`,
     technologies: "C,SDL 1.2,Assembly,Makefile",
     languages: [
       { name: "C", percentage: 85, color: "#A8B9CC", icon: "c" },
@@ -219,7 +224,7 @@ The repository also documents a cloud-oriented deployment design for the project
     title: "Trotinette Security — Embedded System",
     description:
       "An embedded security system for electric scooters using a PIC microcontroller. Features helmet detection, speed monitoring, anti-theft alarm, and real-time safety controls. Fully simulated in Proteus.",
-    category: "Automation",
+    category: "Embedded System",
     thumbnailUrl: "/trotinette-security.png",
     liveDemoUrl: "https://rayenouerghui.github.io/securite-trotinnete/",
     repoUrl: "https://github.com/rayenouerghui/securite-trotinnete",
@@ -250,11 +255,14 @@ The hardware setup captures the PIC microcontroller, LCD, sensors, motor control
 - Security mode to enable/disable safety features
 - Interactive 3D web demo for portfolio presentation
 
-## Tech Stack
+## Engineering Highlights
 
-- C (70%) — PIC microcontroller firmware
-- Assembly (20%) — Low-level PIC routines
-- HTML (10%) — Project demo page`,
+- **Emergency braking** activates when obstacle distance falls below 30 centimeters
+- **10-bit ADC inputs** monitor throttle position and obstacle distance continuously
+- **5 kHz PWM motor control** supports smooth, configurable speed adjustment
+- **Interrupt-based controls** manage security, charging, and history functions
+- **16×2 LCD and LED feedback** provide clear real-time system status
+- **Proteus simulation** validates firmware behavior before hardware deployment`,
     technologies: "C,Assembly,PIC Microcontroller,Proteus,HTML",
     languages: [
       { name: "C", percentage: 70, color: "#A8B9CC", icon: "c" },
@@ -268,7 +276,7 @@ The hardware setup captures the PIC microcontroller, LCD, sensors, motor control
     title: "AIESEC Marketing Dashboard",
     description:
       "A custom-built AIESEC dashboard application with Admin and Member dashboards for managing leads, opportunities, attractions, and analytics. Features real-time Google Sheets integration, university-specific rankings, attraction management, and member performance tracking.",
-    category: "Cloud",
+    category: "Analytics Dashboard",
     thumbnailUrl: "/dashboard-marketing-preview.png",
     liveDemoUrl: "https://dashboard-of-marketing-7fnz.vercel.app/",
     repoUrl: "https://github.com/rayenouerghui/Dashboard-of-Marketing",
@@ -307,13 +315,14 @@ Members receive their personal attraction progress, opportunity resources, and p
 - Zod validates API request payloads with user-provided text sanitization
 - Public member opportunity submissions use per-IP rate limiting and honeypot field
 
-## Tech Stack
+## Engineering Highlights
 
-- Next.js 16.1.6 (40%) — App Router, server components, API routes
-- React 19.2.0 (30%) — UI components, client-side interactivity
-- TypeScript 5.9.3 (15%) — Type safety across the application
-- Tailwind CSS 4.1.17 (10%) — Styling and responsive design
-- Google Sheets API (5%) — Real-time data synchronization`,
+- **Separate member and administrator experiences** support different operational roles
+- **Server-side integration** normalizes Google Sheets and EXPA data
+- **Digital and in-person attraction** are tracked independently for accurate funnel reporting
+- **University, member, referral, and time rankings** turn raw data into actionable views
+- **Zod validation and route-level controls** protect submission and upload workflows
+- **Supabase, Google Sheets, and local fallbacks** provide resilient data handling`,
     technologies: "Next.js,React,TypeScript,Tailwind CSS,Google Sheets API,ApexCharts,FullCalendar",
     languages: [
       { name: "Next.js", percentage: 40, color: "#000000", icon: "nextjs" },
@@ -329,7 +338,7 @@ Members receive their personal attraction progress, opportunity resources, and p
     title: "WatchOS — Bare-Metal Operating System",
     description:
       "An independent 64-bit x86 operating system written from scratch. It includes GRUB boot support, interrupt handling, memory management, scheduling, a VGA interface, drivers, and an interactive Snake demo.",
-    category: "Open Source",
+    category: "Operating System",
     thumbnailUrl: "/watchos-preview.png",
     liveDemoUrl: "https://github.com/rayenouerghui/WatchOS-Bare-Metal",
     repoUrl: "https://github.com/rayenouerghui/WatchOS-Bare-Metal.git",
@@ -385,25 +394,14 @@ The first phase describes boot and system structure; the second phase documents 
 - System uptime and memory statistics
 - Interactive Snake demo
 
-## Technology
+## Engineering Highlights
 
-- C (85%) — Kernel subsystems, drivers, memory management, UI
-- Assembly (12%) — Boot entry, interrupts, context switching
-- Make (3%) — Build automation and linker workflow
-
-## Core Components
-
-- boot/grub.cfg — GRUB and Multiboot2 configuration
-- kernel/entry.S — Kernel entry point and stack setup
-- kernel/pmm.c & paging.c — Physical memory and virtual address management
-- kernel/heap.c — Dynamic kernel memory allocation
-- kernel/process.c & scheduler.c — Process lifecycle and scheduling
-- kernel/context_switch.S — CPU register save and restore
-- ui.c & vga.c — Menu rendering and direct VGA memory access
-
-## Build & Run
-
-Built with GCC, GNU assembler, LD, Make, GRUB, and QEMU. The ISO can be generated with make all and launched with make run-gui.`,
+- **Direct x86_64 execution** runs in 64-bit mode through GRUB and Multiboot2
+- **Physical memory and 4-level paging** provide virtual-memory management
+- **Interrupt routing, exceptions, PIT timing, and keyboard drivers** cover hardware interaction
+- **Round-robin scheduling and context switching** demonstrate process management
+- **Dynamic heap allocation** includes block coalescing and memory tracking
+- **VGA UI and interactive Snake** prove end-to-end kernel and application integration`,
     technologies: "C,x86_64 Assembly,GRUB,QEMU,GCC,Make",
     languages: [
       { name: "C", percentage: 85, color: "#A8B9CC", icon: "c" },
@@ -417,7 +415,7 @@ Built with GCC, GNU assembler, LD, Make, GRUB, and QEMU. The ISO can be generate
     title: "ShortlistAI — DevOps CI/CD Platform",
     description:
       "An AI-assisted resume screening application transformed into a containerised AWS DevOps deployment platform with Jenkins CI/CD, GHCR image delivery, Trivy vulnerability scanning, health checks, and automatic rollback.",
-    category: "DevOps",
+    category: "CI/CD Platform",
     thumbnailUrl: "/shortlistai-preview.png",
     repoUrl: "https://github.com/rayenouerghui/ShortlistAI.git",
     detailedContent: `## Overview
@@ -458,57 +456,15 @@ Candidate results are presented in a ranked view to support faster and more cons
 - Automatic rollback to the previous verified image tag
 - AWS security groups restricted to an administrative address
 
-## Architecture
+## Engineering Highlights
 
-- GitHub repository for source control
-- Jenkins EC2 server as the primary CI/CD runner
-- Docker and Docker Compose for application packaging
-- GHCR for versioned container images
-- AWS EC2 application server for production runtime
-- Nginx as the only published HTTP entry point
-- FastAPI with a single uvicorn worker and React frontend
-
-## DevOps Technology
-
-- Jenkins (30%) — Tests, image build, security scan, push, SSH deployment
-- Docker & Compose (25%) — Containerisation and application stack
-- AWS EC2 & Security Groups (20%) — Lab infrastructure and network isolation
-- FastAPI & React (15%) — Application runtime and interface
-- Nginx & Trivy (10%) — Reverse proxy and container vulnerability gate
-
-## Deployment & Rollback
-
-The deployment script records the current image tag, deploys the new commit, and polls /api/health through Nginx. A failed health check restores the previous image and marks the Jenkins build as failed.
-
-## Deployment Evidence
-
-### Jenkins Pipeline
-
-A fully green Jenkins pipeline covering tests, Compose validation, image build, Trivy scanning, registry push, and AWS deployment.
-
-![ShortlistAI Jenkins pipeline overview](/shortlistai-jenkins-pipeline.png)
-
-### AWS Security Groups
-
-The Jenkins instance allows SSH and the Jenkins UI only from the restricted administrative address.
-
-![ShortlistAI Jenkins security group rules](/shortlistai-jenkins-sg.png)
-
-The application server permits SSH from the Jenkins security group and administrator, while HTTP access is restricted to the administrator address.
-
-![ShortlistAI application security group rules](/shortlistai-app-sg.png)
-
-### Health Check and Automatic Rollback
-
-A deliberately failed health check proves the rollback mechanism: Docker restores the previous commit-SHA image and the Jenkins build ends red.
-
-![ShortlistAI automatic rollback log](/shortlistai-rollback.png)
-
-### Application Behind Nginx
-
-The React and FastAPI application is served through the Nginx reverse proxy on the AWS app server.
-
-![ShortlistAI application running behind Nginx](/shortlistai-running.png)`,
+- **Eight-stage Jenkins pipeline** covers testing, validation, scanning, push, and deployment
+- **Commit-SHA Docker tags** make every release traceable in GitHub Container Registry
+- **Trivy CRITICAL gates** prevent known fixable vulnerabilities from reaching release images
+- **Health-based deployment** requires a live /api/health response through Nginx
+- **Automatic rollback** restores the previous verified image after failed health checks
+- **AWS security groups** restrict Jenkins and application access to approved sources
+- **Dedicated SSH credentials and key-only access** reduce exposure during releases`,
     technologies: "Jenkins,Docker,Docker Compose,AWS EC2,Nginx,FastAPI,React,Vite,Trivy,GHCR",
     languages: [
       { name: "Jenkins", percentage: 30, color: "#D33833", icon: "jenkins" },
@@ -521,3 +477,9 @@ The React and FastAPI application is served through the Nginx reverse proxy on t
     highlighted: true,
   },
 ];
+
+const PROJECT_ORDER = ["6", "0", "4", "5", "1", "2", "3"];
+
+export const PROJECTS: Project[] = PROJECT_ORDER
+  .map((id) => PROJECTS_SOURCE.find((project) => project.id === id))
+  .filter((project): project is Project => Boolean(project));

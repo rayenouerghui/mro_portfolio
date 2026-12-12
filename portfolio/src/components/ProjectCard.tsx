@@ -3,19 +3,23 @@ import { ArrowSquareOut, GithubLogo, ArrowRight } from "@phosphor-icons/react";
 import type { Project } from "../types";
 
 const CATEGORY_COLOR: Record<string, string> = {
-  AI: "hsl(270,60%,70%)",
-  Cloud: "hsl(182,66%,54%)",
-  DevOps: "hsl(216,97%,60%)",
-  Automation: "hsl(36,100%,52%)",
-  "Open Source": "hsl(144,45%,48%)",
+  "Delivery Platform": "hsl(216,97%,60%)",
+  "E-commerce Platform": "hsl(270,60%,70%)",
+  "2D Game": "hsl(144,45%,48%)",
+  "Embedded System": "hsl(36,100%,52%)",
+  "Analytics Dashboard": "hsl(182,66%,54%)",
+  "Operating System": "hsl(144,45%,48%)",
+  "CI/CD Platform": "hsl(216,97%,60%)",
 };
 
 const CATEGORY_GRADIENT: Record<string, string> = {
-  AI: "linear-gradient(135deg, hsla(270,60%,20%,1) 0%, hsla(270,60%,12%,1) 100%)",
-  Cloud: "linear-gradient(135deg, hsla(182,66%,18%,1) 0%, hsla(182,66%,10%,1) 100%)",
-  DevOps: "linear-gradient(135deg, hsla(216,97%,18%,1) 0%, hsla(216,97%,10%,1) 100%)",
-  Automation: "linear-gradient(135deg, hsla(36,100%,18%,1) 0%, hsla(36,100%,10%,1) 100%)",
-  "Open Source": "linear-gradient(135deg, hsla(144,45%,16%,1) 0%, hsla(144,45%,10%,1) 100%)",
+  "Delivery Platform": "linear-gradient(135deg, hsla(216,97%,18%,1) 0%, hsla(216,97%,10%,1) 100%)",
+  "E-commerce Platform": "linear-gradient(135deg, hsla(270,60%,20%,1) 0%, hsla(270,60%,12%,1) 100%)",
+  "2D Game": "linear-gradient(135deg, hsla(144,45%,16%,1) 0%, hsla(144,45%,10%,1) 100%)",
+  "Embedded System": "linear-gradient(135deg, hsla(36,100%,18%,1) 0%, hsla(36,100%,10%,1) 100%)",
+  "Analytics Dashboard": "linear-gradient(135deg, hsla(182,66%,18%,1) 0%, hsla(182,66%,10%,1) 100%)",
+  "Operating System": "linear-gradient(135deg, hsla(144,45%,16%,1) 0%, hsla(144,45%,10%,1) 100%)",
+  "CI/CD Platform": "linear-gradient(135deg, hsla(216,97%,18%,1) 0%, hsla(216,97%,10%,1) 100%)",
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -24,7 +28,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const visibleTechs = allTechs.slice(0, 4);
   const extraCount = allTechs.length - 4;
   const accent = CATEGORY_COLOR[project.category] ?? "hsl(182,66%,54%)";
-  const gradient = CATEGORY_GRADIENT[project.category] ?? CATEGORY_GRADIENT["Open Source"];
+  const gradient = CATEGORY_GRADIENT[project.category] ?? CATEGORY_GRADIENT["Operating System"];
 
   return (
     <div

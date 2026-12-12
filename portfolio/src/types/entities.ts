@@ -9,7 +9,7 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  category: "AI" | "Cloud" | "DevOps" | "Automation" | "Open Source";
+  category: "Delivery Platform" | "E-commerce Platform" | "2D Game" | "Embedded System" | "Analytics Dashboard" | "Operating System" | "CI/CD Platform";
   thumbnailUrl: string;
   liveDemoUrl?: string;
   repoUrl?: string;

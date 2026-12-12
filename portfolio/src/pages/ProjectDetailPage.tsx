@@ -19,11 +19,13 @@ import type { ProjectLanguage } from "../types";
 const DEFAULT_ACCENT = "hsl(182,66%,54%)";
 
 const CATEGORY_COLOR: Record<string, string> = {
-  AI: "hsl(270,60%,70%)",
-  Cloud: "hsl(182,66%,54%)",
-  DevOps: "hsl(216,97%,60%)",
-  Automation: "hsl(36,100%,52%)",
-  "Open Source": "hsl(144,45%,48%)",
+  "Delivery Platform": "hsl(216,97%,60%)",
+  "E-commerce Platform": "hsl(270,60%,70%)",
+  "2D Game": "hsl(144,45%,48%)",
+  "Embedded System": "hsl(36,100%,52%)",
+  "Analytics Dashboard": "hsl(182,66%,54%)",
+  "Operating System": "hsl(144,45%,48%)",
+  "CI/CD Platform": "hsl(216,97%,60%)",
 };
 
 /** Works with hex, hsl(), rgb() or any other valid CSS colour. */
@@ -70,7 +72,7 @@ function renderInline(text: string): ReactNode[] {
 
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-gray-100">
+        <strong key={i} className="font-bold text-white">
           {part.slice(2, -2)}
         </strong>
       );
@@ -145,7 +147,7 @@ function renderContent(source: string): ReactNode[] {
         <h3
           key={key++}
           id={headingSlug(trimmed.slice(4))}
-          className="mt-10 mb-4 scroll-mt-28 font-serif text-xl font-bold text-foreground"
+          className="mt-10 mb-4 scroll-mt-28 font-serif text-[22px] font-bold text-white sm:text-2xl"
         >
           {renderInline(trimmed.slice(4))}
         </h3>
@@ -185,7 +187,7 @@ function renderContent(source: string): ReactNode[] {
           {items.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-start gap-3 rounded-xl border px-4 py-3.5 text-[15px] leading-relaxed text-gray-300"
+              className="flex items-start gap-3 rounded-xl border px-4 py-4 text-[16px] leading-[1.7] text-gray-200"
               style={{ borderColor: "hsl(210,12%,21%)", background: "hsl(210,18%,11%)" }}
             >
               <span
@@ -211,7 +213,7 @@ function renderContent(source: string): ReactNode[] {
       blocks.push(
         <ol key={key++} className="my-4 space-y-2.5">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-3 text-base leading-relaxed text-gray-300">
+            <li key={idx} className="flex items-start gap-3 text-base leading-[1.75] text-gray-200">
               <span
                 aria-hidden="true"
                 className="mt-[0.2em] flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold"
@@ -239,7 +241,7 @@ function renderContent(source: string): ReactNode[] {
             loading="lazy"
           />
           {image[1] && (
-            <figcaption className="px-4 py-3 text-center text-sm text-gray-400" style={{ borderTop: "1px solid hsl(210,12%,22%)" }}>
+            <figcaption className="px-5 py-3.5 text-center text-sm font-medium text-gray-300" style={{ borderTop: "1px solid hsl(210,12%,22%)" }}>
               {image[1]}
             </figcaption>
           )}
@@ -251,7 +253,7 @@ function renderContent(source: string): ReactNode[] {
 
     // Paragraph
     blocks.push(
-      <p key={key++} className="my-4 text-base leading-[1.85] text-gray-300 sm:text-[17px]">
+      <p key={key++} className="my-4 text-[16px] leading-[1.9] text-gray-200 sm:text-[17px]">
         {renderInline(trimmed)}
       </p>
     );
@@ -442,7 +444,7 @@ export default function ProjectDetailPage() {
             {project.title}
           </h1>
 
-          <p className="mt-5 max-w-2xl font-sans text-lg leading-relaxed text-gray-400">
+          <p className="mt-5 max-w-3xl font-sans text-lg leading-[1.8] text-gray-200">
             {project.description}
           </p>
 
@@ -553,7 +555,7 @@ export default function ProjectDetailPage() {
                     <a
                       key={section.id}
                       href={`#${section.id}`}
-                      className="rounded-md px-3 py-2 text-sm leading-snug text-gray-400 transition-colors hover:bg-[hsl(210,18%,15%)] hover:text-[color:var(--accent)]"
+                      className="rounded-md px-3 py-2.5 text-[15px] leading-snug text-gray-300 transition-colors hover:bg-[hsl(210,18%,15%)] hover:text-white"
                     >
                       {section.title}
                     </a>
