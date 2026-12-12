@@ -300,17 +300,17 @@ function TimelineNode({ exp }: { exp: WorkItem }) {
           </div>
         </div>
 
-        <p className="font-sans text-[17px] sm:text-lg text-gray-200 leading-[1.85] mb-7">{exp.description}</p>
+        <p className="mb-6 font-sans text-[15px] leading-[1.75] text-gray-200 sm:text-[16px]">{exp.description}</p>
         {exp.highlights && exp.highlights.length > 0 && (
-          <ul className="grid gap-3 lg:grid-cols-2">
+          <ul className="grid gap-2.5 sm:grid-cols-2">
             {exp.highlights.map((h, i) => (
               <li
                 key={i}
-                className="flex items-start gap-3 rounded-xl border px-4 py-4 text-[15px] sm:text-base leading-[1.7] text-gray-200"
+                className="flex min-h-[72px] items-start gap-2.5 rounded-lg border px-3.5 py-3 text-[13.5px] leading-[1.65] text-gray-300 sm:text-[14px]"
                 style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,11%)" }}
               >
                 <span
-                  className="mt-2 w-2 h-2 rounded-full shrink-0"
+                  className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ background: i < 3 ? "hsl(216,97%,60%)" : "hsl(182,66%,54%)" }}
                 />
                 <span>{h}</span>
