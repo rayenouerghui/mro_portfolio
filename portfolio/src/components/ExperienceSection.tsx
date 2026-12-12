@@ -44,9 +44,24 @@ const WORK: WorkItem[] = [
     end: null,
     note: "4 months of development, now in ongoing maintenance",
     summary:
-      "Built CandyBar, a kiosk queue-display system that is live in the market on Raspberry Pi Zero 2 W devices, and I continue to maintain it.",
-    tech: ["Raspberry Pi Zero 2 W", "Embedded HTTP server", "WiFi provisioning", "Web admin panel"],
+      "Built CandyBar, a kiosk queue-display system that is live in the market on Raspberry Pi Zero 2 W devices, with a custom Yocto/OpenEmbedded Linux platform, and I continue to maintain it.",
+    tech: ["Yocto / OpenEmbedded", "Raspberry Pi Zero 2 W", "Embedded Linux", "WiFi provisioning", "Web admin panel"],
     groups: [
+      {
+        heading: "Platform engineering",
+        items: [
+          {
+            lead: "Custom Linux image.",
+            detail:
+              "Built a reduced Raspberry Pi Linux platform with Yocto/OpenEmbedded, tailoring the system for CandyBar, kiosk hardware and reliable field operation.",
+          },
+          {
+            lead: "Embedded system integration.",
+            detail:
+              "Integrated the kiosk application and system services into the custom operating environment.",
+          },
+        ],
+      },
       {
         heading: "Product features",
         items: [
