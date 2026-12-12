@@ -262,4 +262,66 @@ Built with GCC, GNU assembler, LD, Make, GRUB, and QEMU. The ISO can be generate
     ],
     createdAt: "2025-10-01",
   },
+  {
+    id: "6",
+    title: "ShortlistAI — DevOps CI/CD Platform",
+    description:
+      "An AI-assisted resume screening application transformed into a containerised AWS DevOps deployment platform with Jenkins CI/CD, GHCR image delivery, Trivy vulnerability scanning, health checks, and automatic rollback.",
+    category: "DevOps",
+    thumbnailUrl: "/shortlistai-preview.png",
+    repoUrl: "https://github.com/rayenouerghui/ShortlistAI.git",
+    detailedContent: `## Overview
+
+ShortlistAI is an AI-assisted resume screening web application built with FastAPI and React. The repository focuses on the complete delivery system around the application: containerisation, Jenkins automation, vulnerability scanning, AWS deployment, and rollback.
+
+## Key Features
+
+- FastAPI backend and React/Vite frontend
+- Hardened Docker image and Docker Compose application stack
+- Nginx reverse proxy with basic authentication
+- Jenkins CI/CD pipeline triggered through repository polling
+- Automated tests and Docker Compose validation
+- Trivy vulnerability report and fixable CRITICAL vulnerability gate
+- Commit-SHA image tags published to GitHub Container Registry
+- SSH deployment to an AWS EC2 application server
+- Health-checked deployment through /api/health
+- Automatic rollback to the previous verified image tag
+- AWS security groups restricted to an administrative address
+
+## Architecture
+
+- GitHub repository for source control
+- Jenkins EC2 server as the primary CI/CD runner
+- Docker and Docker Compose for application packaging
+- GHCR for versioned container images
+- AWS EC2 application server for production runtime
+- Nginx as the only published HTTP entry point
+- FastAPI with a single uvicorn worker and React frontend
+
+## DevOps Technology
+
+- Jenkins (30%) — Tests, image build, security scan, push, SSH deployment
+- Docker & Compose (25%) — Containerisation and application stack
+- AWS EC2 & Security Groups (20%) — Lab infrastructure and network isolation
+- FastAPI & React (15%) — Application runtime and interface
+- Nginx & Trivy (10%) — Reverse proxy and container vulnerability gate
+
+## Deployment & Rollback
+
+The deployment script records the current image tag, deploys the new commit, and polls /api/health through Nginx. A failed health check restores the previous image and marks the Jenkins build as failed.
+
+## Status
+
+The project is a documented AWS lab environment. HTTPS and monitoring are planned enhancements, and known limitations are recorded openly in the repository.`,
+    technologies: "Jenkins,Docker,Docker Compose,AWS EC2,Nginx,FastAPI,React,Vite,Trivy,GHCR",
+    languages: [
+      { name: "Jenkins", percentage: 30, color: "#D33833", icon: "jenkins" },
+      { name: "Docker", percentage: 25, color: "#2496ED", icon: "docker" },
+      { name: "AWS", percentage: 20, color: "#FF9900", icon: "amazonwebservices" },
+      { name: "FastAPI", percentage: 15, color: "#009688", icon: "fastapi" },
+      { name: "React", percentage: 10, color: "#61DAFB", icon: "react" },
+    ],
+    createdAt: "2026-12-12",
+    highlighted: true,
+  },
 ];
