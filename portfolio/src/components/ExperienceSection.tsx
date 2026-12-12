@@ -247,7 +247,7 @@ function TimelineNode({ exp }: { exp: WorkItem }) {
       />
 
       <div
-        className="p-7 sm:p-8 rounded-2xl border transition-all duration-300"
+        className="p-6 sm:p-7 rounded-2xl border transition-all duration-300"
         style={{
           background: "hsl(210,18%,12%)",
           borderColor: hovered ? "hsla(216,97%,60%,0.45)" : "hsl(210,12%,25%)",
@@ -300,23 +300,28 @@ function TimelineNode({ exp }: { exp: WorkItem }) {
           </div>
         </div>
 
-        <p className="mb-6 font-sans text-[15px] leading-[1.75] text-gray-200 sm:text-[16px]">{exp.description}</p>
+        <div className="mb-6 border-t pt-5" style={{ borderColor: "hsl(210,12%,21%)" }}>
+          <p className="font-sans text-[14px] leading-[1.75] text-gray-300 sm:text-[15px]">{exp.description}</p>
+        </div>
         {exp.highlights && exp.highlights.length > 0 && (
-          <ul className="grid gap-2.5 sm:grid-cols-2">
-            {exp.highlights.map((h, i) => (
-              <li
-                key={i}
-                className="flex min-h-[72px] items-start gap-2.5 rounded-lg border px-3.5 py-3 text-[13.5px] leading-[1.65] text-gray-300 sm:text-[14px]"
-                style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,11%)" }}
-              >
-                <span
-                  className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ background: i < 3 ? "hsl(216,97%,60%)" : "hsl(182,66%,54%)" }}
-                />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h5 className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-500">Key Responsibilities</h5>
+            <ul className="grid gap-2.5 sm:grid-cols-2">
+              {exp.highlights.map((h, i) => (
+                <li
+                  key={i}
+                  className="flex min-h-[72px] items-start gap-2.5 rounded-lg border px-3.5 py-3 text-[13.5px] leading-[1.65] text-gray-300 sm:text-[14px]"
+                  style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,11%)" }}
+                >
+                  <span
+                    className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ background: i < 3 ? "hsl(216,97%,60%)" : "hsl(182,66%,54%)" }}
+                  />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
     </div>
@@ -378,7 +383,7 @@ export default function ExperienceSection() {
         </div>
 
         {/* Professional Experience */}
-        <div className="mb-20">
+        <div className="mx-auto mb-20 max-w-6xl">
           <SubHeader icon={Briefcase} label="Professional Experience" accent="hsl(216,97%,60%)" />
           <div className="relative mt-8">
             <div className="absolute left-5 top-0 bottom-0 w-px"
