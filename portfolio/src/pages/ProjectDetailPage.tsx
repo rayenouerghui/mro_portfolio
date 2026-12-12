@@ -210,6 +210,28 @@ function renderContent(source: string): ReactNode[] {
       continue;
     }
 
+    // Markdown image
+    const image = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (image) {
+      blocks.push(
+        <figure key={key++} className="my-7 overflow-hidden rounded-xl border" style={{ borderColor: "hsl(210,12%,24%)", background: "hsl(210,18%,12%)" }}>
+          <img
+            src={image[2]}
+            alt={image[1]}
+            className="block w-full object-contain"
+            loading="lazy"
+          />
+          {image[1] && (
+            <figcaption className="px-4 py-3 text-center text-sm text-gray-400" style={{ borderTop: "1px solid hsl(210,12%,22%)" }}>
+              {image[1]}
+            </figcaption>
+          )}
+        </figure>
+      );
+      i++;
+      continue;
+    }
+
     // Paragraph
     blocks.push(
       <p key={key++} className="my-3 text-base leading-[1.8] text-gray-400">

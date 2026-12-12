@@ -310,9 +310,35 @@ ShortlistAI is an AI-assisted resume screening web application built with FastAP
 
 The deployment script records the current image tag, deploys the new commit, and polls /api/health through Nginx. A failed health check restores the previous image and marks the Jenkins build as failed.
 
-## Status
+## Deployment Evidence
 
-The project is a documented AWS lab environment. HTTPS and monitoring are planned enhancements, and known limitations are recorded openly in the repository.`,
+### Jenkins Pipeline
+
+A fully green Jenkins pipeline covering tests, Compose validation, image build, Trivy scanning, registry push, and AWS deployment.
+
+![ShortlistAI Jenkins pipeline overview](/shortlistai-jenkins-pipeline.png)
+
+### AWS Security Groups
+
+The Jenkins instance allows SSH and the Jenkins UI only from the restricted administrative address.
+
+![ShortlistAI Jenkins security group rules](/shortlistai-jenkins-sg.png)
+
+The application server permits SSH from the Jenkins security group and administrator, while HTTP access is restricted to the administrator address.
+
+![ShortlistAI application security group rules](/shortlistai-app-sg.png)
+
+### Health Check and Automatic Rollback
+
+A deliberately failed health check proves the rollback mechanism: Docker restores the previous commit-SHA image and the Jenkins build ends red.
+
+![ShortlistAI automatic rollback log](/shortlistai-rollback.png)
+
+### Application Behind Nginx
+
+The React and FastAPI application is served through the Nginx reverse proxy on the AWS app server.
+
+![ShortlistAI application running behind Nginx](/shortlistai-running.png)`,
     technologies: "Jenkins,Docker,Docker Compose,AWS EC2,Nginx,FastAPI,React,Vite,Trivy,GHCR",
     languages: [
       { name: "Jenkins", percentage: 30, color: "#D33833", icon: "jenkins" },
