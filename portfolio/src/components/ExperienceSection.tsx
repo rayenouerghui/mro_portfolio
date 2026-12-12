@@ -27,8 +27,8 @@ const WORK: WorkItem[] = [
     title: "Software Developer",
     organization: "Genical",
     logo: "/genical-logo.jpeg",
-    startDate: "Sep 2026",
-    endDate: "Dec 2026",
+    startDate: "01 Jun 2026",
+    endDate: "01 Oct 2026",
     duration: "4 months",
     description: "Developed CandyBar, a production kiosk queue-display system deployed on Raspberry Pi Zero 2 W devices, with live web administration and customer provisioning workflows.",
     highlights: [
@@ -45,9 +45,9 @@ const WORK: WorkItem[] = [
     title: "IT Platform Developer & Business Development",
     organization: "AIESEC in Tunisia",
     logo: "/aiesec-logo.png",
-    startDate: "2024",
-    endDate: "2027",
-    duration: null,
+    startDate: "01 Feb 2024",
+    endDate: "01 Dec 2027",
+    duration: "2 years",
     description: "Developed and maintained AIESEC's digital platforms while driving business development through partner engagement and events.",
     highlights: [
       "Developed and maintained AIESEC's digital platforms and internal tools, supporting the organization's day-to-day operations",
