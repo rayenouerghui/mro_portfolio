@@ -95,6 +95,13 @@ function renderInline(text: string): ReactNode[] {
   });
 }
 
+function headingSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "section";
+}
+
 function renderContent(source: string): ReactNode[] {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
@@ -135,7 +142,11 @@ function renderContent(source: string): ReactNode[] {
     // Headings
     if (trimmed.startsWith("### ")) {
       blocks.push(
-        <h3 key={key++} className="mt-8 mb-3 font-serif text-lg font-semibold text-foreground">
+        <h3
+          key={key++}
+          id={headingSlug(trimmed.slice(4))}
+          className="mt-10 mb-4 scroll-mt-28 font-serif text-xl font-bold text-foreground"
+        >
           {renderInline(trimmed.slice(4))}
         </h3>
       );
@@ -146,11 +157,13 @@ function renderContent(source: string): ReactNode[] {
       blocks.push(
         <h2
           key={key++}
-          className="mt-12 mb-4 flex items-center gap-3 font-serif text-2xl font-bold text-foreground"
+          id={headingSlug(trimmed.slice(3))}
+          className="mt-14 mb-6 scroll-mt-28 flex items-center gap-3 border-t pt-8 font-serif text-2xl sm:text-3xl font-bold text-foreground"
+          style={{ borderColor: "hsl(210,12%,20%)" }}
         >
           <span
             aria-hidden="true"
-            className="inline-block h-6 w-1 rounded-full"
+            className="h-7 w-1 shrink-0 rounded-full"
             style={{ background: "var(--accent)" }}
           />
           {renderInline(trimmed.slice(3))}
@@ -168,12 +181,16 @@ function renderContent(source: string): ReactNode[] {
         i++;
       }
       blocks.push(
-        <ul key={key++} className="my-4 space-y-2.5">
+        <ul key={key++} className="my-5 grid gap-3 sm:grid-cols-2">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-3 text-base leading-relaxed text-gray-300">
+            <li
+              key={idx}
+              className="flex items-start gap-3 rounded-xl border px-4 py-3.5 text-[15px] leading-relaxed text-gray-300"
+              style={{ borderColor: "hsl(210,12%,21%)", background: "hsl(210,18%,11%)" }}
+            >
               <span
                 aria-hidden="true"
-                className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full"
+                className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full"
                 style={{ background: "var(--accent)" }}
               />
               <span>{renderInline(item)}</span>
@@ -214,11 +231,11 @@ function renderContent(source: string): ReactNode[] {
     const image = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (image) {
       blocks.push(
-        <figure key={key++} className="my-7 overflow-hidden rounded-xl border" style={{ borderColor: "hsl(210,12%,24%)", background: "hsl(210,18%,12%)" }}>
+        <figure key={key++} className="my-8 overflow-hidden rounded-2xl border shadow-2xl shadow-black/10" style={{ borderColor: "hsl(210,12%,24%)", background: "hsl(210,18%,12%)" }}>
           <img
             src={image[2]}
             alt={image[1]}
-            className="block w-full object-contain"
+            className="block max-h-[620px] w-full object-contain"
             loading="lazy"
           />
           {image[1] && (
@@ -234,7 +251,7 @@ function renderContent(source: string): ReactNode[] {
 
     // Paragraph
     blocks.push(
-      <p key={key++} className="my-3 text-base leading-[1.8] text-gray-400">
+      <p key={key++} className="my-4 text-base leading-[1.85] text-gray-300 sm:text-[17px]">
         {renderInline(trimmed)}
       </p>
     );
@@ -343,6 +360,14 @@ export default function ProjectDetailPage() {
     [project]
   );
 
+  const sections = useMemo(() => {
+    if (!project) return [];
+    return Array.from(project.detailedContent.matchAll(/^##\s+(.+)$/gm), ([, title]) => ({
+      title,
+      id: headingSlug(title),
+    }));
+  }, [project]);
+
   const goBack = () => {
     // If the visitor arrived from inside the app, go back; otherwise go home
     if (window.history.state && window.history.state.idx > 0) navigate(-1);
@@ -388,7 +413,7 @@ export default function ProjectDetailPage() {
     <div className="min-h-screen bg-background" style={cssVars}>
       <NavBar />
 
-      <main className="mx-auto max-w-4xl px-5 pb-24 pt-28 sm:px-8">
+      <main className="mx-auto max-w-6xl px-5 pb-24 pt-28 sm:px-8">
         {/* Back */}
         <button
           type="button"
@@ -400,6 +425,16 @@ export default function ProjectDetailPage() {
 
         {/* Header */}
         <header className="mb-10">
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <span
+              className="rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em]"
+              style={{ borderColor: `${accent}55`, background: `${accent}12`, color: accent }}
+            >
+              {project.category}
+            </span>
+            <span className="font-mono text-xs text-gray-500">Project {String(projectIndex + 1).padStart(2, "0")}</span>
+          </div>
+
           <h1
             className="font-serif font-bold text-foreground"
             style={{ fontSize: "clamp(2rem,4.5vw,3.25rem)", letterSpacing: "-0.025em", lineHeight: 1.15 }}
@@ -410,6 +445,15 @@ export default function ProjectDetailPage() {
           <p className="mt-5 max-w-2xl font-sans text-lg leading-relaxed text-gray-400">
             {project.description}
           </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <span className="rounded-lg border px-3 py-2 font-mono text-[11px] text-gray-400" style={{ borderColor: "hsl(210,12%,23%)", background: "hsl(210,18%,11%)" }}>
+              {project.languages.length} technologies
+            </span>
+            <span className="rounded-lg border px-3 py-2 font-mono text-[11px] text-gray-400" style={{ borderColor: "hsl(210,12%,23%)", background: "hsl(210,18%,11%)" }}>
+              Added {new Date(`${project.createdAt}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" })}
+            </span>
+          </div>
 
           {/* Actions */}
           {(project.liveDemoUrl || project.repoUrl) && (
@@ -475,10 +519,11 @@ export default function ProjectDetailPage() {
           >
             <h2
               id="tech-stack-heading"
-              className="mb-6 font-mono text-xs uppercase tracking-widest"
+              className="mb-6 flex items-center font-mono text-xs uppercase tracking-widest"
               style={{ color: accent }}
             >
-              Tech Stack
+              <span>Technology Stack</span>
+              <span className="ml-auto font-mono text-[10px] text-gray-500">Core tools</span>
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {project.languages.map((lang, i) => (
@@ -489,10 +534,35 @@ export default function ProjectDetailPage() {
         )}
 
         {/* Divider */}
-        <hr className="mb-2 border-0 h-px" style={{ background: "hsl(210,12%,20%)" }} />
+        <hr className="mb-8 border-0 h-px" style={{ background: "hsl(210,12%,20%)" }} />
 
         {/* Detailed content */}
-        <article className="max-w-2xl">{content}</article>
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <article className="min-w-0 max-w-4xl">{content}</article>
+
+          {sections.length > 0 && (
+            <aside className="hidden lg:block">
+              <nav
+                aria-label="Project sections"
+                className="sticky top-28 rounded-xl border p-5"
+                style={{ background: "hsl(210,18%,11%)", borderColor: "hsl(210,12%,22%)" }}
+              >
+                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-gray-500">On this page</p>
+                <div className="flex flex-col gap-1">
+                  {sections.map((section) => (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      className="rounded-md px-3 py-2 text-sm leading-snug text-gray-400 transition-colors hover:bg-[hsl(210,18%,15%)] hover:text-[color:var(--accent)]"
+                    >
+                      {section.title}
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            </aside>
+          )}
+        </div>
 
         {/* Prev / next */}
         {(prevProject || nextProject) && (
