@@ -11,14 +11,19 @@ const tint = (color: string, percent: number) =>
 
 const WORK = [
   {
-    id: "w1", title: "Partnership & Business Development", organization: "AIESEC in Tunisia",
-    startDate: "2022", endDate: null,
-    description: "Led international partnership development to support global internship and exchange opportunities for Tunisian youth.",
+    id: "w1",
+    title: "IT Platform Developer & Business Development",
+    organization: "AIESEC in Tunisia",
+    startDate: "2022",
+    endDate: null,
+    description: "Developed and maintained AIESEC's digital platforms while driving business development through partner engagement and events.",
     highlights: [
-      "Built and maintained strong relationships with international and local partners to expand global exchange opportunities",
-      "Coordinated stakeholders across countries to deliver a high-quality customer experience throughout the exchange lifecycle",
-      "Conducted market research and data analysis to evaluate program performance and identify growth opportunities",
-      "Supported sales and business development by presenting AIESEC programs, negotiating partnerships, and contributing to lead generation",
+      "Platform Development: Developed and maintained AIESEC's digital platforms and internal tools, supporting the organization's day-to-day operations",
+      "Platform Development: Designed and built dedicated admin and member dashboards using Next.js, React, TypeScript and Tailwind CSS",
+      "Platform Development: Engineered an exchange realisation dashboard in Google Apps Script, integrating the EXPA GraphQL API to retrieve application data",
+      "Business Development: Engaged with partners and presented AIESEC programs to develop new collaboration opportunities",
+      "Business Development: Cultivated and maintained partner relationships and contributed to lead generation",
+      "Business Development: Organized events to promote AIESEC programs and engage partners and participants",
     ],
   },
 ] as const;
@@ -209,46 +214,80 @@ function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
       />
 
       <div
-        className="p-5 rounded-xl border transition-all duration-300"
+        className="p-7 sm:p-8 rounded-2xl border transition-all duration-300"
         style={{
           background: "hsl(210,18%,12%)",
-          borderColor: hovered ? "hsla(216,97%,60%,0.35)" : "hsl(210,12%,25%)",
-          boxShadow: hovered ? "0 8px 32px hsla(216,97%,60%,0.12)" : "none",
+          borderColor: hovered ? "hsla(216,97%,60%,0.45)" : "hsl(210,12%,25%)",
+          boxShadow: hovered ? "0 12px 40px hsla(216,97%,60%,0.14)" : "0 8px 24px rgba(0,0,0,0.12)",
         }}
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-          <div>
-            <h4 className="font-serif font-semibold text-foreground">{exp.title}</h4>
-            <p className="font-sans text-sm" style={{ color: "hsl(216,97%,60%)" }}>{exp.organization}</p>
-          </div>
-          <div className="flex flex-col items-end gap-1">
-            <span
-              className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono"
-              style={{ background: "hsl(210,12%,18%)", border: "1px solid hsl(210,12%,22%)", color: "hsl(210,10%,55%)" }}
+        <div className="flex flex-wrap items-start justify-between gap-5 mb-6">
+          <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+            <div
+              className="flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border sm:h-20 sm:w-32"
+              style={{ background: "hsl(210,20%,97%)", borderColor: "hsl(210,12%,82%)" }}
             >
-              <CalendarBlank size={12} aria-hidden="true" />
+              <img
+                src="/aiesec-logo.png"
+                alt="AIESEC logo"
+                className="h-full w-full object-contain p-2"
+                loading="eager"
+              />
+            </div>
+            <div className="min-w-0">
+              <h4 className="font-serif text-xl sm:text-2xl font-bold leading-tight text-white">{exp.title}</h4>
+              <p className="mt-2 font-sans text-base font-semibold" style={{ color: "hsl(216,97%,60%)" }}>{exp.organization}</p>
+            </div>
+          </div>
+          <div className="flex flex-col items-end gap-2">
+            <span
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-mono"
+              style={{ background: "hsl(210,12%,18%)", border: "1px solid hsl(210,12%,22%)", color: "hsl(210,10%,72%)" }}
+            >
+              <CalendarBlank size={14} aria-hidden="true" />
               {exp.startDate} — {exp.endDate ?? "Present"}
             </span>
             {isCurrent && (
               <span
-                className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono"
-                style={{ background: "hsla(144,45%,48%,0.1)", border: "1px solid hsla(144,45%,48%,0.4)", color: "hsl(144,45%,48%)" }}
+                className="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold"
+                style={{ background: "hsla(144,45%,48%,0.12)", border: "1px solid hsla(144,45%,48%,0.45)", color: "hsl(144,45%,48%)" }}
               >
-                <span className="w-1.5 h-1.5 rounded-full pulse-dot" style={{ background: "hsl(144,45%,48%)" }} />
+                <span className="w-2 h-2 rounded-full pulse-dot" style={{ background: "hsl(144,45%,48%)" }} />
                 Current
               </span>
             )}
           </div>
         </div>
-        <p className="font-sans text-gray-400 text-sm leading-relaxed mb-3">{exp.description}</p>
+
+        <p className="font-sans text-[17px] sm:text-lg text-gray-200 leading-[1.85] mb-7">{exp.description}</p>
         {exp.highlights && exp.highlights.length > 0 && (
-          <ul className="flex flex-col gap-2">
-            {exp.highlights.map((h, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-gray-400">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "hsl(216,97%,60%)" }} />
-                {h}
-              </li>
-            ))}
+          <ul className="grid gap-3 lg:grid-cols-2">
+            {exp.highlights.map((h, i) => {
+              const [label, ...rest] = h.split(":");
+              const text = rest.join(":").trim();
+              const isPlatform = label === "Platform Development";
+              return (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 rounded-xl border px-4 py-4 text-[15px] sm:text-base leading-[1.7] text-gray-200"
+                  style={{ borderColor: "hsl(210,12%,22%)", background: "hsl(210,18%,11%)" }}
+                >
+                  <span
+                    className="mt-2 w-2 h-2 rounded-full shrink-0"
+                    style={{ background: isPlatform ? "hsl(216,97%,60%)" : "hsl(182,66%,54%)" }}
+                  />
+                  <span>
+                    <span
+                      className="mb-1 block text-sm font-bold uppercase tracking-[0.08em]"
+                      style={{ color: isPlatform ? "hsl(216,97%,68%)" : "hsl(182,66%,60%)" }}
+                    >
+                      {label}
+                    </span>
+                    {text}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
