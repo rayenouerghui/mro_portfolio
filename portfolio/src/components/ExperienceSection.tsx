@@ -14,8 +14,8 @@ const WORK = [
     id: "w1",
     title: "IT Platform Developer & Business Development",
     organization: "AIESEC in Tunisia",
-    startDate: "2022",
-    endDate: null,
+    startDate: "2024",
+    endDate: "2027",
     description: "Developed and maintained AIESEC's digital platforms while driving business development through partner engagement and events.",
     highlights: [
       "Developed and maintained AIESEC's digital platforms and internal tools, supporting the organization's day-to-day operations",
@@ -277,35 +277,6 @@ function TimelineNode({ exp }: { exp: typeof WORK[0] }) {
             ))}
           </ul>
         )}
-
-        {/* Product metric */}
-        <div
-          className="mb-7 flex items-center justify-between gap-5 rounded-xl border px-5 py-4"
-          style={{
-            borderColor: "hsla(182,66%,54%,0.45)",
-            background: "linear-gradient(135deg, hsla(182,66%,54%,0.12), hsla(216,97%,60%,0.06))",
-          }}
-        >
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: "hsl(182,66%,64%)" }}>
-              Product Impact
-            </p>
-            <p className="mt-1.5 font-sans text-base font-semibold text-gray-100">
-              Products developed and brought to market
-            </p>
-          </div>
-          <span
-            className="flex h-14 min-w-14 shrink-0 items-center justify-center rounded-xl border font-serif text-3xl font-bold"
-            style={{
-              borderColor: "hsla(182,66%,54%,0.55)",
-              background: "hsla(182,66%,54%,0.14)",
-              color: "hsl(182,66%,64%)",
-              boxShadow: "0 0 24px hsla(182,66%,54%,0.12)",
-            }}
-          >
-            1
-          </span>
-        </div>
       </div>
     </div>
   );

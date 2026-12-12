@@ -17,11 +17,11 @@ const ROLES = [
 ];
 
 const STATS = [
-  { value: "1+", label: "Years Exp", accent: "hsl(182,66%,54%)" },
-  { value: String(PROJECTS.length), label: "Projects", accent: "hsl(216,97%,60%)" },
-  { value: "3+",  label: "Certs",      accent: "hsl(270,60%,70%)" },
-  { value: "∞",   label: "Coffee ☕",  accent: "hsl(36,100%,52%)" },
-  { value: "1",   label: "Product Developed & Marketed", accent: "hsl(144,45%,48%)" },
+  { value: "1+", label: "Years Exp", accent: "hsl(182,66%,54%)", highlighted: false },
+  { value: String(PROJECTS.length), label: "Projects", accent: "hsl(216,97%,60%)", highlighted: false },
+  { value: "3+", label: "Certs", accent: "hsl(270,60%,70%)", highlighted: false },
+  { value: "∞", label: "Coffee ☕", accent: "hsl(36,100%,52%)", highlighted: false },
+  { value: "1", label: "Product Developed & Marketed", accent: "hsl(144,45%,48%)", highlighted: true },
 ];
 
 const BADGES = [
@@ -342,11 +342,23 @@ export default function HeroSection() {
             className="flex flex-wrap gap-0 pt-4"
             style={{ borderTop: "1px solid hsl(210,12%,20%)" }}
           >
-            {STATS.map(({ value, label, accent }, i) => (
+            {STATS.map(({ value, label, accent, highlighted }, i) => (
               <div key={label} className="flex items-center">
-                <div className="px-5 text-center">
-                  <div className="font-serif text-2xl font-bold" style={{ color: accent }}>{value}</div>
-                  <div className="font-sans text-xs text-gray-400 mt-0.5">{label}</div>
+                <div
+                  className={highlighted ? "mx-2 rounded-xl border px-4 py-2.5 text-center" : "px-5 text-center"}
+                  style={highlighted ? {
+                    borderColor: "hsla(144,45%,48%,0.55)",
+                    background: "linear-gradient(135deg, hsla(144,45%,48%,0.16), hsla(182,66%,54%,0.08))",
+                    boxShadow: "0 0 24px hsla(144,45%,48%,0.12)",
+                  } : undefined}
+                >
+                  <div
+                    className="font-serif font-bold"
+                    style={{ color: accent, fontSize: highlighted ? "2.5rem" : "1.5rem", lineHeight: 1 }}
+                  >
+                    {value}
+                  </div>
+                  <div className={highlighted ? "mt-1 max-w-[150px] font-sans text-[11px] font-semibold text-white leading-tight" : "mt-1 font-sans text-xs text-gray-400"}>{label}</div>
                 </div>
                 {i < STATS.length - 1 && (
                   <div className="w-px h-10" style={{ background: "hsl(210,12%,22%)" }} />
