@@ -413,7 +413,7 @@ function SubHeader({ icon: Icon, label, accent }: { icon: React.ElementType; lab
       <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: tint(accent, 9) }}>
         <Icon size={18} aria-hidden="true" style={{ color: accent }} />
       </div>
-      <h3 className="font-serif font-semibold text-foreground text-lg">{label}</h3>
+      <h3 className="font-serif font-semibold text-foreground text-[16.2px]">{label}</h3>
     </div>
   );
 }
