@@ -7,8 +7,32 @@ import { PROJECTS } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const FILTERS = [
+  "All",
+  "Web Platform",
+  "E-commerce",
+  "Dashboard",
+  "DevOps",
+  "Software",
+  "Systems",
+] as const;
+
+function getProjectFilter(category: string): string {
+  if (category === "E-commerce Platform") return "E-commerce";
+  if (category === "Analytics Dashboard") return "Dashboard";
+  if (category === "CI/CD Platform" || category === "Delivery Platform")
+    return category === "CI/CD Platform" ? "DevOps" : "Web Platform";
+  if (category === "2D Game") return "Software";
+  if (category === "Embedded System" || category === "Operating System")
+    return "Systems";
+  return "Web Platform";
+}
+
 export default function ProjectsSection() {
   const [query, setQuery] = useState("");
+  const [activeFilter, setActiveFilter] = useState<(typeof FILTERS)[number]>(
+    "All"
+  );
   const gridRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -19,10 +43,12 @@ export default function ProjectsSection() {
       [p.title, p.description, p.technologies, p.category].some((s) =>
         s.toLowerCase().includes(q)
       );
-    return matchSearch;
+    const matchFilter =
+      activeFilter === "All" || getProjectFilter(p.category) === activeFilter;
+    return matchSearch && matchFilter;
   });
 
-  // Re-animate grid whenever search changes
+  // Re-animate grid whenever search or filter changes
   useEffect(() => {
     if (!gridRef.current) return;
     const items = gridRef.current.querySelectorAll(".project-card-item");
@@ -31,7 +57,7 @@ export default function ProjectsSection() {
       { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" }
     );
-  }, [query]);
+  }, [query, activeFilter]);
 
   // Section entrance
   useEffect(() => {
@@ -142,15 +168,35 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Mobile filter toggle */}
-
-        {/* Result count when searching */}
-        {query && (
-          <p className="font-mono text-xs text-gray-600 mb-4 max-w-2xl mx-auto">
-            {filtered.length} result{filtered.length !== 1 ? "s" : ""} for{" "}
-            <span style={{ color: "hsl(182,66%,50%)" }}>&quot;{query}&quot;</span>
+        {/* Result count */}
+        {(query || activeFilter !== "All") && (
+          <p className="font-mono text-xs text-gray-500 mb-4 max-w-2xl mx-auto text-center">
+            {filtered.length} result{filtered.length !== 1 ? "s" : ""}
+            {query && <> for <span style={{ color: "hsl(182,66%,50%)" }}>&quot;{query}&quot;</span></>}
+            {activeFilter !== "All" && <> in <span style={{ color: "hsl(182,66%,50%)" }}>{activeFilter}</span></>}
           </p>
         )}
+
+        {/* Professional project filters */}
+        <div className="mb-6 flex flex-wrap justify-center gap-2" aria-label="Filter projects by type">
+          {FILTERS.map((filter) => {
+            const active = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setActiveFilter(filter)}
+                aria-pressed={active}
+                className="rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-all duration-200"
+                style={active
+                  ? { background: "hsl(182,66%,54%)", borderColor: "hsl(182,66%,54%)", color: "hsl(210,29%,8%)" }
+                  : { background: "hsl(210,18%,12%)", borderColor: "hsl(210,12%,24%)", color: "hsl(210,10%,68%)" }}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Grid */}
         {filtered.length > 0 ? (
@@ -171,6 +217,7 @@ export default function ProjectsSection() {
             <button
               onClick={() => {
                 setQuery("");
+                setActiveFilter("All");
               }}
               className="px-4 py-2 rounded-lg border border-gray-700 text-sm font-sans hover:border-tertiary hover:text-tertiary transition-colors"
             >
