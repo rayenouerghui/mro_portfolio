@@ -262,25 +262,25 @@ function LangBar({ lang, index }: { lang: ProjectLanguage; index: number }) {
   const vivid = `color-mix(in srgb, ${lang.color} 55%, white)`;
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-4 rounded-lg border p-3.5" style={{ background: "hsl(210,18%,10%)", borderColor: "hsl(210,12%,22%)" }}>
       <div
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl"
         style={{
-          background: tint(vivid, 14),
-          border: `1px solid ${tint(vivid, 35)}`,
+          background: "hsl(210,18%,14%)",
+          border: "1px solid hsl(210,12%,24%)",
         }}
       >
         <i
           aria-hidden="true"
-          className={`devicon-${lang.icon}-plain`}
-          style={{ fontSize: 24, color: vivid }}
+          className={`devicon-${lang.icon}-plain colored`}
+          style={{ fontSize: 42, lineHeight: 1 }}
         />
       </div>
 
-      <div className="flex-1">
-        <div className="mb-1.5 flex items-baseline justify-between">
-          <span className="font-sans text-sm font-medium text-gray-200">{lang.name}</span>
-          <span className="font-mono text-xs font-semibold" style={{ color: vivid }}>
+      <div className="min-w-0 flex-1">
+        <div className="mb-2 flex items-baseline justify-between gap-3">
+          <span className="truncate font-sans text-sm font-semibold text-gray-100">{lang.name}</span>
+          <span className="shrink-0 font-mono text-xs font-semibold" style={{ color: vivid }}>
             {lang.percentage}%
           </span>
         </div>
@@ -480,7 +480,7 @@ export default function ProjectDetailPage() {
             >
               Tech Stack
             </h2>
-            <div className="flex flex-col gap-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {project.languages.map((lang, i) => (
                 <LangBar key={`${project.id}-${lang.name}`} lang={lang} index={i} />
               ))}

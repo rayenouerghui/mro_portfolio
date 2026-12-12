@@ -11,7 +11,13 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/rayenouerghui/DelivOps",
     detailedContent: `## Overview
 
-DelivOps is a production-grade Delivery Operations & Fleet Management SaaS platform built with modern DevOps practices. It provides intelligent dispatching, real-time GPS tracking, multi-tenant architecture, and comprehensive delivery management for restaurants and businesses managing their own courier fleets.
+DelivOps solves the operational problem of coordinating restaurant deliveries across multiple stores, couriers, vehicles, and live customer expectations. It is a production-oriented SaaS platform that replaces disconnected phone calls and spreadsheets with intelligent dispatching, real-time GPS tracking, ETA monitoring, proof of delivery, and centralized fleet management. Its multi-tenant architecture enables different businesses to operate securely in one scalable system while PostgreSQL/PostGIS, Redis, Bull queues, WebSockets, and an observability stack support reliable day-to-day operations.
+
+## Interface Preview
+
+The delivery manager interface brings live fleet maps, assignments, delivery progress, courier status, and operational analytics into one workspace.
+
+![DelivOps delivery operations interface](/delivops-preview.png)
 
 ## Key Features
 
@@ -67,7 +73,13 @@ DelivOps is a production-grade Delivery Operations & Fleet Management SaaS platf
     repoUrl: "https://github.com/rayenouerghui/Projet_nextgen",
     detailedContent: `## Overview
 
-A comprehensive modern PHP application organized with an MVC-style architecture and modular features, covering multiple domains in a single platform.
+NextGen Web Platform is a unified solution for fragmented gaming and delivery operations. Instead of managing games, users, orders, events, publications, complaints, and fleet activity in separate tools, it provides front-office and back-office experiences in one modular PHP system. The platform improves usability with real-time MapLibre tracking and uses Python-based reclamation analysis to help administrators identify and handle customer issues more effectively.
+
+## Interface Preview
+
+The NextGen interface combines front-office discovery and transactional experiences with an administrator-oriented back office for games, users, deliveries, events, and complaints.
+
+![NextGen Web Platform interface](/nextgen-preview.png)
 
 ## Key Features
 
@@ -108,7 +120,13 @@ A comprehensive modern PHP application organized with an MVC-style architecture 
     repoUrl: "https://github.com/rayenouerghui/Wizards-of-War",
     detailedContent: `## Overview
 
-A desktop 2D platformer game built in C with SDL 1.2, using classic game architecture with a full game loop, sprite animation system, and level management.
+Wizards of War demonstrates how a complete interactive product can be built close to the hardware using C and SDL 1.2. It solves the learning gap between isolated programming exercises and a real application by combining a game loop, sprite animation, level loading, collision detection, scoring, saved progress, audio controls, menus, and minigames in one packaged desktop experience.
+
+## Interface Preview
+
+The game presents an animated menu, character selection, level scenes, collectibles, in-game status, and a complete desktop gameplay environment.
+
+![Wizards of War 2D platformer interface](/game-sdl.png)
 
 ## Key Features
 
@@ -143,7 +161,13 @@ A desktop 2D platformer game built in C with SDL 1.2, using classic game archite
     repoUrl: "https://github.com/rayenouerghui/securite-trotinnete",
     detailedContent: `## Overview
 
-An embedded safety control system for electric scooters featuring automatic obstacle detection, emergency braking, and smart charging management. Built for the PIC16F877A microcontroller.
+This project addresses the real safety and theft risks associated with electric scooters. The PIC16F877A-based system combines obstacle detection, helmet monitoring, emergency braking, speed-aware motor control, and security states to reduce dangerous operation and protect the vehicle. Proteus simulation makes the complete embedded behavior observable before physical deployment.
+
+## Interface Preview
+
+The Proteus interface visualizes motor behavior, obstacle response, speed feedback, helmet status, smart charging, alarms, and safety controls.
+
+![Trotinette embedded security interface](/trotinette-security.png)
 
 ## Key Features
 
@@ -178,7 +202,27 @@ An embedded safety control system for electric scooters featuring automatic obst
     repoUrl: "https://github.com/rayenouerghui/Dashboard-of-Marketing",
     detailedContent: `## Overview
 
-A comprehensive Next.js 16 dashboard application for AIESEC, providing two distinct interfaces: an Admin Dashboard for managing leads, opportunities, and analytics, and a Member Dashboard for accessing resources, sales information, and real-time attraction progress.
+The AIESEC Marketing Dashboard is a centralized reporting solution for decentralized attraction and recruitment activities. It replaces manual spreadsheet review with real-time visibility into leads, applications, approvals, realizations, university performance, member activity, and digital versus in-person attraction. Separate administrator and member experiences provide the right data and actions to each role while server-side integrations keep analytics synchronized with Google Sheets.
+
+## Interface Preview
+
+### Welcome Experience
+
+The public entry point introduces the AIESEC ecosystem before routing members and administrators to their respective dashboards.
+
+![AIESEC dashboard welcome interface](/dashboard-welcome.png)
+
+### Administrator Dashboard
+
+Administrators can review conversion analytics, attraction performance, university rankings, leads, and system resources in a decision-focused workspace.
+
+![AIESEC administrator dashboard](/dashboard-admin.png)
+
+### Member Dashboard
+
+Members receive their personal attraction progress, opportunity resources, and performance information in a clear operational view.
+
+![AIESEC member dashboard](/dashboard-member.png)
 
 ## Key Features
 
@@ -219,7 +263,33 @@ A comprehensive Next.js 16 dashboard application for AIESEC, providing two disti
     repoUrl: "https://github.com/rayenouerghui/WatchOS-Bare-Metal.git",
     detailedContent: `## Overview
 
-WatchOS is a custom bare-metal operating system for the x86_64 architecture. It boots through GRUB in 64-bit mode and does not rely on an existing operating system or standard C library.
+WatchOS solves the need to understand operating-system behavior at the lowest practical level by implementing an independent 64-bit x86 system from scratch. It runs without a host operating system or standard C library and demonstrates how boot protocols, interrupts, memory management, scheduling, drivers, user interfaces, and applications work together in a functioning platform.
+
+## Interface Preview
+
+### System Boot and Home Interface
+
+The VGA menu exposes the operating-system state with a custom interface instead of a terminal-only development environment.
+
+![WatchOS home interface](/watchos-home.png)
+
+### Interactive Snake Demo
+
+Snake demonstrates the scheduler, timer, keyboard input, VGA graphics, game loop, and process behavior in a visible end-user application.
+
+![WatchOS Snake demo](/watchos-snake-detail.png)
+
+### System Information
+
+The interface presents memory and system information directly from kernel-managed data.
+
+![WatchOS system information](/watchos-system-info.png)
+
+### Architecture
+
+The architecture evolves through boot, memory, process, and system service stages rather than relying on an existing operating system.
+
+![WatchOS architecture phase 1](/watchos-architecture-1.jpg)
 
 ## Key Features
 
@@ -272,7 +342,27 @@ Built with GCC, GNU assembler, LD, Make, GRUB, and QEMU. The ISO can be generate
     repoUrl: "https://github.com/rayenouerghui/ShortlistAI.git",
     detailedContent: `## Overview
 
-ShortlistAI is an AI-assisted resume screening web application built with FastAPI and React. The repository focuses on the complete delivery system around the application: containerisation, Jenkins automation, vulnerability scanning, AWS deployment, and rollback.
+ShortlistAI addresses the time-consuming and inconsistent first stage of candidate screening. It allows recruiters to define a role, submit CVs, and receive ranked candidates through an AI-assisted interface built with FastAPI and React. Beyond the application, the project demonstrates a production-minded delivery solution with reproducible containers, Jenkins automation, vulnerability gates, AWS deployment, health verification, and automatic rollback.
+
+## Interface Preview
+
+### Role Definition
+
+Recruiters define the target role, responsibilities, and candidate requirements before starting an analysis.
+
+![ShortlistAI role definition interface](/shortlistai-role.png)
+
+### CV Processing
+
+The application processes uploaded CVs and prepares the candidate information for AI-assisted evaluation.
+
+![ShortlistAI CV processing interface](/shortlistai-processing.png)
+
+### Ranked Candidates
+
+Candidate results are presented in a ranked view to support faster and more consistent screening decisions.
+
+![ShortlistAI ranked candidates interface](/shortlistai-ranked.png)
 
 ## Key Features
 
